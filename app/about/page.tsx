@@ -24,9 +24,15 @@ export const metadata: Metadata = {
 const careers = [
   {
     year: "NOW",
-    company: "金融IT企業（同じ会社）",
-    title: "同じ会社で、役割を広げる",
-    body: "開発からCoE補佐へ。客先の信託銀行に常駐し、UI標準や脆弱性対策のルール整備をサポートしています。",
+    company: "金融IT企業",
+    title: "自治体向けPKGシステムの運用へ",
+    body: "同じ会社で、自治体向けのパッケージ（PKG）システムの運用に携わります。",
+  },
+  {
+    year: "2026~",
+    company: "金融IT企業",
+    title: "開発からCoE補佐に",
+    body: "客先の信託銀行に常駐し、UI標準や脆弱性対策のルール整備をサポート。",
   },
   {
     year: "2025",
@@ -49,7 +55,7 @@ const careers = [
   {
     year: "2017",
     company: "携帯販売代理店",
-    title: "携帯ショップに勤務",
+    title: "キノコの携帯ショップに勤務",
     body: "大学卒業後、接客・販売に従事。後半はCM補佐として、スタッフサポートや数値管理も経験しました。",
   },
 ] as const;
