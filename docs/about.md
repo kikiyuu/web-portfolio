@@ -42,18 +42,18 @@
 - レベル文言は各行に重複表示せず、下部の凡例のみ
 - レベルは **常に 4 枠**（塗り ★ / 空き ☆）。見出しフォントや字間は当てない（字形が崩れるため）
   - ★☆☆☆ 学習経験あり
-  - ★★☆☆ 調べながら対応可能
+  - ★★☆☆ 対応可能
   - ★★★☆ 実務経験あり
-  - ★★★★ 実務で自力対応可能
+  - ★★★★ 得意分野
 - 一覧（`skills` in `components/site.tsx`）:
-  - HTML / CSS（実務で自力対応可能）— コーディング・レスポンシブ
-  - JavaScript / jQuery（実務で自力対応可能）— フロントの動き・UI
-  - CMS（実務で自力対応可能）— WordPress / TYPO3 / Movable Type（1 行にまとめる。アイコンは WordPress）
+  - HTML / CSS（得意分野）— コーディング・レスポンシブ
+  - JavaScript / jQuery（得意分野）— フロントの動き・UI
+  - CMS（得意分野）— WordPress / TYPO3 / Movable Type（1 行にまとめる。アイコンは WordPress）
   - Java / Spring（実務経験あり）— 業務Web・サーバーサイド
   - FlutterFlow（実務経験あり）— アプリ制作
-  - React / TypeScript（調べながら対応可能）— 画面改修・フロント実装
-  - Illustrator / Photoshop（調べながら対応可能）— 画像加工・デザイン補助
-  - Premiere Pro / After Effects（調べながら対応可能）— 動画編集・モーション基礎（1 行にまとめる。アイコンは Premiere）
+  - React / TypeScript（対応可能）— 画面改修・フロント実装
+  - Illustrator / Photoshop（対応可能）— 画像加工・デザイン補助
+  - Premiere Pro / After Effects（対応可能）— 動画編集・モーション基礎（1 行にまとめる。アイコンは Premiere）
   - SQL（学習経験あり）— 学習中・データ確認
 
 ## Career

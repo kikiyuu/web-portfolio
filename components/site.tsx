@@ -324,12 +324,12 @@ export function getWork(id: string) {
   return works.find((item) => item.id === id);
 }
 
-/** 1☆ 学習経験あり → 4☆ 実務で自力対応可能 */
+/** 1☆ 学習経験あり → 4☆ 得意分野 */
 export const skillLevelLabels = [
   "学習経験あり",
-  "調べながら対応可能",
+  "対応可能",
   "実務経験あり",
-  "実務で自力対応可能",
+  "得意分野",
 ] as const;
 
 export const skills = [
