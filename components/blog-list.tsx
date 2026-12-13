@@ -64,7 +64,25 @@ function BlogCard({
   );
 }
 
+function BlogEmpty({ className = "" }: { className?: string }) {
+  return (
+    <p
+      className={`mx-auto max-w-lg text-center text-sm leading-7 text-ink/60 ${className}`}
+    >
+      記事は準備中です。
+    </p>
+  );
+}
+
 export function BlogCarousel() {
+  if (blogs.length === 0) {
+    return <BlogEmpty className="mt-12 mb-4" />;
+  }
+
+  return <BlogCarouselInner />;
+}
+
+function BlogCarouselInner() {
   const scrollerRef = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
 
@@ -166,6 +184,10 @@ export function BlogList() {
 
   function selectCategory(next: BlogCategoryId) {
     router.replace(blogListHref({ category: next }), { scroll: false });
+  }
+
+  if (blogs.length === 0) {
+    return <BlogEmpty className="mt-12" />;
   }
 
   return (

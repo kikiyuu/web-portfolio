@@ -9,15 +9,21 @@ export { definePost, Img, P, Row } from "./blocks";
 /**
  * 新しい記事を足すとき:
  * 1. _template.tsx をコピーして details_N.tsx を作る
- * 2. 下に import を追加し、配列へ入れる
+ * 2. 下に import を追加し、allBlogs の配列へ入れる
+ * 3. 記事の `published: true`（または省略）で公開、`false` で非公開
  * 本文は P / Img / Row で HTML のように書く（content/blog/blocks.tsx）
  *
- * サンプルはカテゴリごとに 1 本:
+ * サンプルはカテゴリごとに 1 本（現在はすべて published: false）:
  * - life（暮らしと思考）: details_1
  * - career（仕事とキャリア）: details_2
  * - private（プライベート）: details_5
  */
-export const blogs: BlogPost[] = [details_1, details_2, details_5];
+const allBlogs: BlogPost[] = [details_1, details_2, details_5];
+
+/** 公開中の記事のみ（一覧・Home・詳細・サイトマップはこれを使う） */
+export const blogs: BlogPost[] = allBlogs.filter(
+  (post) => post.published !== false,
+);
 
 export function blogHref(id: string) {
   return `/blog/${id}`;

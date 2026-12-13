@@ -9,6 +9,7 @@ import {
   Tricolor,
   TricolorRibbon,
   WorkImage,
+  blogs,
   workHref,
   works,
 } from "@/components/site";
@@ -137,9 +138,11 @@ export default function Home() {
             制作の過程や学びを、これから発信していきます。
           </p>
           <BlogCarousel />
-          <SectionButton href="/blog" variant="cream">
-            READ MORE
-          </SectionButton>
+          {blogs.length > 0 ? (
+            <SectionButton href="/blog" variant="cream">
+              READ MORE
+            </SectionButton>
+          ) : null}
         </section>
 
         <ContactSection />

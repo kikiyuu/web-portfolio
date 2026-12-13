@@ -7,6 +7,7 @@ export default definePost({
   date: "2025.12.08",
   image: "/products/blog/wedding-ceremony.jpg",
   excerpt: "テキストテキストテキスト。",
+  published: false,
   Content: () => (
     <>
       <P>テキストテキストテキスト。</P>

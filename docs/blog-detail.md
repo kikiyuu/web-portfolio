@@ -37,9 +37,10 @@
 ## 記事データ
 
 - `content/blog/details_*.tsx`（React / JSX）
-- 新規は `_template.tsx` をコピー → `index.ts` に追加
-- 現状のサンプルはカテゴリ 1 本ずつ（`details_1` 本の読書 / `details_2` AIキャリア / `details_5` 結婚式）。本文は仮テキスト、画像はテーマ別（`life-book-*` / `career-ai-*` / `wedding-*`）
-- メタ: `id` / `category` / `title` / `date` / `image` / `excerpt`
+- 新規は `_template.tsx` をコピー → `index.ts` の `allBlogs` に追加
+- 公開制御: `published`（`false` で非公開・省略/`true` で公開）。非公開記事の `/blog/[id]` は 404。詳細は [blog.md](./blog.md)
+- 現状のサンプルはカテゴリ 1 本ずつ（**すべて `published: false`**）（`details_1` 本の読書 / `details_2` AIキャリア / `details_5` 結婚式）。本文は仮テキスト、画像はテーマ別（`life-book-*` / `career-ai-*` / `wedding-*`）
+- メタ: `id` / `category` / `title` / `date` / `image` / `excerpt` / `published`
 - 本文: `Content` 内を HTML 風に編集
   - `<P>` 段落
   - `<Img src alt />` 単体画像

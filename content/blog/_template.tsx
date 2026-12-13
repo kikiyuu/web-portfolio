@@ -2,7 +2,8 @@
  * 新しい記事の作り方
  * 1. このファイルをコピーして details_N.tsx を作る（例: details_10.tsx）
  * 2. メタ（id / title / date …）と本文 JSX を書き換える
- * 3. content/blog/index.ts に import と配列への追加をする
+ * 3. content/blog/index.ts に import と allBlogs への追加をする
+ * 4. 公開は published: true、非公開は false
  *
  * 本文は HTML のように書く:
  *   <P>段落</P>
@@ -18,6 +19,7 @@ export default definePost({
   date: "2026.01.01",
   image: "/products/blog/journal.jpg",
   excerpt: "リード文（一覧・meta 用）。本文の先頭と同じでよい。",
+  published: true, // false にすると非公開（一覧・Home・詳細から消える）
   Content: () => (
     <>
       <P>リード文です。記事の導入をここに書きます。</P>

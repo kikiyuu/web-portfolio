@@ -22,6 +22,8 @@ export type BlogPost = {
   image?: string;
   /** meta description / 抜粋。なければ title */
   excerpt?: string;
+  /** false で非公開（一覧・Home・詳細・サイトマップから除外）。省略時は公開 */
+  published?: boolean;
   /** 詳細本文（JSX）。`content/blog/blocks` の P / Img / Row で書く */
   Content: ComponentType;
 };

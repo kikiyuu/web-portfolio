@@ -10,6 +10,7 @@ export function definePost(post: {
   date: string;
   image?: string;
   excerpt?: string;
+  published?: boolean;
   Content: ComponentType;
 }): BlogPost {
   return post;

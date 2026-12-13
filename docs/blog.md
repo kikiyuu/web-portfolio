@@ -44,6 +44,14 @@
 - HOME の Blog は **1 行カルーセル**（自動再生なし）
 - 詳細は [home.md](./home.md)
 
+## 公開 / 非公開
+
+- 記事ごとに `published` で切替（`content/blog/details_*.tsx`）
+  - `published: true`（または省略）: 公開
+  - `published: false`: 非公開（一覧・Home・詳細・サイドバー件数・サイトマップから除外。詳細 URL は 404）
+- **現状**: サンプル 3 本（`details_1` / `details_2` / `details_5`）は **すべて `published: false`**。執筆して公開するときに `true` にする
+- 公開記事が 0 件のとき、一覧・Home は「記事は準備中です。」を表示（カテゴリフィルター・ページネーションは出さない）
+
 ## コンテンツ配置
 
 記事データ: `content/blog/details_*.tsx`（詳細本文は JSX。書き方は [blog-detail.md](./blog-detail.md)）  
