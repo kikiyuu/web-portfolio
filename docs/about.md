@@ -47,8 +47,8 @@
   - ★★★★ 得意分野
 - 一覧（`skills` in `components/site.tsx`）:
   - HTML / CSS（得意分野）— コーディング・レスポンシブ
-  - JavaScript / jQuery（得意分野）— フロントの動き・UI
-  - CMS（得意分野）— WordPress / TYPO3 / Movable Type（1 行にまとめる。アイコンは WordPress）
+  - JavaScript / jQuery（対応可能）— フロントの動き・UI
+  - CMS（実務経験あり）— WordPress / TYPO3 / Movable Type（1 行にまとめる。アイコンは WordPress）
   - Java / Spring（実務経験あり）— 業務Web・サーバーサイド
   - FlutterFlow（実務経験あり）— アプリ制作
   - React / TypeScript（対応可能）— 画面改修・フロント実装

@@ -342,13 +342,13 @@ export const skills = [
   {
     name: "JavaScript / jQuery",
     note: "フロントの動き・UI",
-    level: 4,
+    level: 2,
     icon: "js",
   },
   {
     name: "CMS",
     note: "WordPress / TYPO3 / Movable Type",
-    level: 4,
+    level: 3,
     icon: "wordpress",
   },
   {
