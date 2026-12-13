@@ -51,10 +51,10 @@
   - CMS（実務経験あり）— WordPress / TYPO3 / Movable Type（1 行にまとめる。アイコンは WordPress）
   - Java / Spring（実務経験あり）— 業務Web・サーバーサイド
   - FlutterFlow（実務経験あり）— アプリ制作
-  - React / TypeScript（対応可能）— 画面改修・フロント実装
+  - React / TypeScript（実務経験あり）— 画面改修・フロント実装
   - Illustrator / Photoshop（対応可能）— 画像加工・デザイン補助
-  - Premiere Pro / After Effects（対応可能）— 動画編集・モーション基礎（1 行にまとめる。アイコンは Premiere）
-  - SQL（学習経験あり）— データ抽出・集計
+  - Premiere Pro / After Effects（学習経験あり）— 動画編集・モーション基礎（1 行にまとめる。アイコンは Premiere）
+  - SQL（実務経験あり）— データ抽出・集計
 
 ## Career
 

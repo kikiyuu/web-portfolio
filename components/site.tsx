@@ -366,7 +366,7 @@ export const skills = [
   {
     name: "React / TypeScript",
     note: "画面改修・フロント実装",
-    level: 2,
+    level: 3,
     icon: "react",
   },
   {
@@ -378,13 +378,13 @@ export const skills = [
   {
     name: "Premiere Pro / After Effects",
     note: "動画編集・モーション基礎",
-    level: 2,
+    level: 1,
     icon: "premiere",
   },
   {
     name: "SQL",
     note: "データ抽出・集計",
-    level: 1,
+    level: 3,
     icon: "sql",
   },
 ] as const;
