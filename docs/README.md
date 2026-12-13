@@ -89,9 +89,9 @@
 - **ホスト**: Vercel（ロリポップはサイト本体には使わない。メール・ドメイン管理用なら残可）
 - **公開URL**: [kigubox-portfolio.vercel.app](https://kigubox-portfolio.vercel.app)（旧エイリアスは削除済み）
 - **運用**: push で自動デプロイ（GitHub 連携済み）
-- **閲覧制限**: Basic認証（ブラウザの ID / パスワードポップアップ）
+- **閲覧制限**: Basic認証（ブラウザの ID / パスワードポップアップ）— **現在は解除（誰でも閲覧可）**
   - ID / PW は Vercel 環境変数 `BASIC_AUTH_USER` / `BASIC_AUTH_PASSWORD`（値は共有しない・リポに書かない）
-  - 一時停止したいとき: `middleware.ts` の `AUTH_TEMPORARILY_DISABLED = true`
+  - 解除／再開: `middleware.ts` の `AUTH_TEMPORARILY_DISABLED`（true=解除、false=認証あり）
 - **今後**: 独自ドメイン接続・本公開時は Basic認証の要否を再判断
 
 ### 解析
@@ -99,7 +99,7 @@
 - **GA4**: `gtag.js` を `<head>` に配置（`beforeInteractive`）— Search Console の GA 所有権確認要件に合わせる
 - 環境変数 `NEXT_PUBLIC_GA_MEASUREMENT_ID` があるときだけ読み込み（Vercel / `.env.local` に設定済み）
 - 測定ID自体はリポに書かない（クライアントに載る前提の公開値だが、管理は環境変数で行う）
-- Basic認証中は、ログインして見られるアクセスだけ計測される
+- Basic認証を再開した場合は、ログインして見られるアクセスだけ計測される
 
 ### Search Console（学習用）
 
@@ -108,7 +108,7 @@
 - robots: `/robots.txt`（`app/robots.ts`）
 - 公開URL: `NEXT_PUBLIC_SITE_URL`（未設定時は `https://kigubox-portfolio.vercel.app`）
 - HTMLタグ認証が必要なとき: `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` を設定
-- **注意**: Basic認証を戻すと Googlebot はクロールできない。インデックス確認の本格運用は認証オフ or 本公開後
+- **注意**: Basic認証をかけると Googlebot はクロールできない。認証解除中はクロール・インデックス対象になりうる
 
 ## 将来追加
 

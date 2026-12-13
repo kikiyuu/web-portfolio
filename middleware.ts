@@ -3,9 +3,9 @@ import { NextRequest, NextResponse } from "next/server";
 /**
  * Staging Basic Auth — browser ID/password popup.
  *
- * `AUTH_TEMPORARILY_DISABLED` を true にすると認証を一時停止できる。
+ * 現在は公開のため無効（true）。再度かけたいときは false に戻す。
  */
-const AUTH_TEMPORARILY_DISABLED = false;
+const AUTH_TEMPORARILY_DISABLED = true;
 
 export function middleware(request: NextRequest) {
   if (AUTH_TEMPORARILY_DISABLED) {
