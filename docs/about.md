@@ -54,7 +54,7 @@
   - React / TypeScript（対応可能）— 画面改修・フロント実装
   - Illustrator / Photoshop（対応可能）— 画像加工・デザイン補助
   - Premiere Pro / After Effects（対応可能）— 動画編集・モーション基礎（1 行にまとめる。アイコンは Premiere）
-  - SQL（学習経験あり）— 学習中・データ確認
+  - SQL（学習経験あり）— データ抽出・集計
 
 ## Career
 

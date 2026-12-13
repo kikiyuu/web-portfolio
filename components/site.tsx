@@ -383,7 +383,7 @@ export const skills = [
   },
   {
     name: "SQL",
-    note: "学習中・データ確認",
+    note: "データ抽出・集計",
     level: 1,
     icon: "sql",
   },
