@@ -48,15 +48,12 @@
 - 一覧（`skills` in `components/site.tsx`）:
   - HTML / CSS（実務で自力対応可能）— コーディング・レスポンシブ
   - JavaScript / jQuery（実務で自力対応可能）— フロントの動き・UI
-  - WordPress（実務で自力対応可能）— 構築・カスタマイズ・運用
-  - TYPO3（実務経験あり）— 構築・運用
-  - Movable Type（実務経験あり）— 構築・運用
+  - CMS（実務で自力対応可能）— WordPress / TYPO3 / Movable Type（1 行にまとめる。アイコンは WordPress）
   - Java / Spring（実務経験あり）— 業務Web・サーバーサイド
   - FlutterFlow（実務経験あり）— アプリ制作
   - React / TypeScript（調べながら対応可能）— 画面改修・フロント実装
   - Illustrator / Photoshop（調べながら対応可能）— 画像加工・デザイン補助
-  - Premiere Pro（調べながら対応可能）— 動画編集
-  - After Effects（学習経験あり）— モーショングラフィックス基礎
+  - Premiere Pro / After Effects（調べながら対応可能）— 動画編集・モーション基礎（1 行にまとめる。アイコンは Premiere）
   - SQL（学習経験あり）— 学習中・データ確認
 
 ## Career

@@ -346,22 +346,10 @@ export const skills = [
     icon: "js",
   },
   {
-    name: "WordPress",
-    note: "構築・カスタマイズ・運用",
+    name: "CMS",
+    note: "WordPress / TYPO3 / Movable Type",
     level: 4,
     icon: "wordpress",
-  },
-  {
-    name: "TYPO3",
-    note: "構築・運用",
-    level: 3,
-    icon: "typo3",
-  },
-  {
-    name: "Movable Type",
-    note: "構築・運用",
-    level: 3,
-    icon: "movabletype",
   },
   {
     name: "Java / Spring",
@@ -388,16 +376,10 @@ export const skills = [
     icon: "design",
   },
   {
-    name: "Premiere Pro",
-    note: "動画編集",
+    name: "Premiere Pro / After Effects",
+    note: "動画編集・モーション基礎",
     level: 2,
     icon: "premiere",
-  },
-  {
-    name: "After Effects",
-    note: "モーショングラフィックス基礎",
-    level: 1,
-    icon: "aftereffects",
   },
   {
     name: "SQL",
@@ -445,24 +427,6 @@ function SkillIcon({ id }: { id: SkillIconId }) {
           <path d="M8.2 8.2 11 16.2h.1L14 8.2" />
           <path d="M15.2 9.5c.7-.4 1.4-.6 2.2-.6 1.4 0 2.4.7 2.8 1.8" />
           <path d="M7.2 9.8c.5-1.2 1.6-2 3-2 .7 0 1.3.2 1.8.5" />
-        </svg>
-      );
-    case "typo3":
-      return (
-        <svg {...common}>
-          <path d="M5 6.5h14" />
-          <path d="M8 6.5v11.5" />
-          <path d="M8 12h7.5" />
-          <path d="M15.5 12v6" />
-          <circle cx="15.5" cy="19.2" r="1.1" fill="currentColor" stroke="none" />
-        </svg>
-      );
-    case "movabletype":
-      return (
-        <svg {...common}>
-          <rect x="4" y="4" width="16" height="16" rx="1.5" />
-          <path d="M7.5 16V9.5L10.5 14l3-4.5V16" />
-          <path d="M16.5 9.5V16" />
         </svg>
       );
     case "java":
@@ -517,14 +481,6 @@ function SkillIcon({ id }: { id: SkillIconId }) {
           <rect x="3.5" y="3.5" width="17" height="17" rx="2" />
           <path d="M9 8.2v7.6" />
           <path d="M9 8.2h2.4c1.7 0 2.8 1 2.8 2.5S13.1 13.2 11.4 13.2H9" />
-        </svg>
-      );
-    case "aftereffects":
-      return (
-        <svg {...common}>
-          <rect x="3.5" y="3.5" width="17" height="17" rx="2" />
-          <path d="M8.2 15.8 12 8.2l3.8 7.6" />
-          <path d="M9.6 13.2h4.8" />
         </svg>
       );
     case "sql":
