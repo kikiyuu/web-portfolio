@@ -14,7 +14,7 @@ export function CareerTimeline({ items }: { items: readonly CareerItem[] }) {
       {items.map((item, i) => (
         <li
           key={item.year}
-          className="grid grid-cols-[4.75rem_0.75rem_minmax(0,1fr)] gap-x-3 pb-10 last:pb-0 sm:grid-cols-[6.5rem_1rem_minmax(0,1fr)] sm:gap-x-6 sm:pb-12"
+          className="grid grid-cols-[3.75rem_0.75rem_minmax(0,1fr)] gap-x-3 pb-10 last:pb-0 sm:grid-cols-[4.75rem_1rem_minmax(0,1fr)] sm:gap-x-5 sm:pb-12"
         >
           <p className="pt-0.5 text-left font-heading text-[11px] tracking-[0.12em] text-ink/65 sm:text-sm sm:tracking-[0.16em]">
             {item.year}
