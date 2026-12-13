@@ -60,6 +60,9 @@ const careers = [
   },
 ] as const;
 
+/** false の間は「プライベート・趣味」を「コンテンツ準備中」表示にする（公開時に true） */
+const HOBBIES_PUBLISHED = false;
+
 const hobbies = [
   {
     caption: "海を見る（みなとみらいで）",
@@ -181,7 +184,13 @@ export default function AboutPage() {
             <h2 className="font-sans text-2xl sm:text-3xl">
               プライベート・趣味
             </h2>
-            <HobbyGallery items={hobbies} />
+            {HOBBIES_PUBLISHED ? (
+              <HobbyGallery items={hobbies} />
+            ) : (
+              <p className="mt-12 text-sm leading-7 text-cream/70">
+                コンテンツ準備中です。
+              </p>
+            )}
           </div>
         </section>
 

@@ -87,6 +87,8 @@
 ## Interests & Hobbies
 
 - 背景: ネイビー
+- **公開フラグ**: `app/about/page.tsx` の `HOBBIES_PUBLISHED`。`false` の間は見出し「プライベート・趣味」の下に「コンテンツ準備中です。」のみ表示（ギャラリー・モーダルは出さない）。公開するときは `true` にする（現在は `false`）
+- 以下は公開時（`true`）の表示仕様
 - グリッド（`sm` 以上 3 カラム）: 画像 + 下にキャプション（クリック可）
   - 海を見る（みなとみらいで）— `hobby-minatomirai-sea.jpg`
   - サウナ — `hobby-sauna.jpg`
