@@ -134,7 +134,7 @@ export default function AboutPage() {
               <div className="flex flex-col items-stretch gap-8 lg:flex-row lg:items-center lg:gap-8">
                 <div className="w-full lg:w-[52%] lg:shrink-0">
                   <TricolorFrame>
-                    <div className="bg-brown-soft px-8 py-12 text-left text-ink sm:px-10 sm:py-14">
+                    <div className="bg-paper px-8 py-12 text-left text-ink sm:px-10 sm:py-14">
                       <p className="text-sm leading-8 sm:text-[0.9375rem] sm:leading-8">
                         群馬県出身の31歳。
                         <br />
