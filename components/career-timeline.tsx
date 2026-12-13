@@ -2,6 +2,8 @@ export type CareerItem = {
   year: string;
   title: string;
   body: string;
+  /** 所属ラベル。同じ値が続く項目は同じ会社に見える（転職ではない） */
+  company?: string;
 };
 
 export function CareerTimeline({ items }: { items: readonly CareerItem[] }) {
@@ -32,6 +34,11 @@ export function CareerTimeline({ items }: { items: readonly CareerItem[] }) {
           </div>
 
           <div className="min-w-0 text-left">
+            {item.company ? (
+              <p className="mb-2 inline-block rounded-full border border-orange/50 px-3 py-0.5 font-heading text-[10px] tracking-[0.12em] text-orange sm:text-[11px]">
+                {item.company}
+              </p>
+            ) : null}
             <h3 className="text-sm leading-snug text-ink sm:text-base">
               {item.title}
             </h3>
