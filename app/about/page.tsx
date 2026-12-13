@@ -63,6 +63,9 @@ const careers = [
 /** false の間は「プライベート・趣味」を「コンテンツ準備中」表示にする（公開時に true） */
 const HOBBIES_PUBLISHED = false;
 
+/** false の間は「これからのこと」を「コンテンツ準備中」表示にする（公開時に true） */
+const VISION_PUBLISHED = false;
+
 const hobbies = [
   {
     caption: "海を見る（みなとみらいで）",
@@ -131,7 +134,7 @@ export default function AboutPage() {
               <div className="flex flex-col items-stretch gap-8 lg:flex-row lg:items-center lg:gap-8">
                 <div className="w-full lg:w-[52%] lg:shrink-0">
                   <TricolorFrame>
-                    <div className="bg-[color-mix(in_srgb,var(--color-navy)_88%,white)] px-8 py-12 text-left text-cream sm:px-10 sm:py-14">
+                    <div className="bg-brown-soft px-8 py-12 text-left text-ink sm:px-10 sm:py-14">
                       <p className="text-sm leading-8 sm:text-[0.9375rem] sm:leading-8">
                         群馬県出身の31歳。
                         <br />
@@ -197,22 +200,28 @@ export default function AboutPage() {
         <section className="bg-cream px-[8%] py-20 text-center text-ink sm:px-10 lg:px-16">
           <SectionLabel>VISION</SectionLabel>
           <h2 className="font-sans text-2xl sm:text-3xl">これからのこと</h2>
-          <div className="mx-auto mt-12 grid max-w-5xl items-center gap-10 lg:grid-cols-2">
-            <div className="relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden">
-              <Image
-                src="/products/vision_cat.jpg"
-                alt="これからのこと"
-                fill
-                className="object-cover"
-                sizes="(min-width: 1024px) 28rem, 100vw"
-              />
+          {VISION_PUBLISHED ? (
+            <div className="mx-auto mt-12 grid max-w-5xl items-center gap-10 lg:grid-cols-2">
+              <div className="relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden">
+                <Image
+                  src="/products/vision_cat.jpg"
+                  alt="これからのこと"
+                  fill
+                  className="object-cover"
+                  sizes="(min-width: 1024px) 28rem, 100vw"
+                />
+              </div>
+              <p className="text-sm leading-8 text-ink/80 lg:text-left">
+                携帯販売での接客・現場感覚、Web制作でのサイト制作・運用、金融ITでのシステム開発——これまでの経験を活かし、これからはECサイトの運営やデジタルマーケティングにも挑戦していきたいと考えています。
+                <br />
+                SQLによるデータ活用や、AI駆動の開発・業務改善も取り入れながら、ビジネスとテクノロジーの両方から価値を届けられる存在を目指します。
+              </p>
             </div>
-            <p className="text-sm leading-8 text-ink/80 lg:text-left">
-              携帯販売での接客・現場感覚、Web制作でのサイト制作・運用、金融ITでのシステム開発——これまでの経験を活かし、これからはECサイトの運営やデジタルマーケティングにも挑戦していきたいと考えています。
-              <br />
-              SQLによるデータ活用や、AI駆動の開発・業務改善も取り入れながら、ビジネスとテクノロジーの両方から価値を届けられる存在を目指します。
+          ) : (
+            <p className="mt-12 text-sm leading-7 text-ink/60">
+              コンテンツ準備中です。
             </p>
-          </div>
+          )}
         </section>
 
         <ContactSection />
