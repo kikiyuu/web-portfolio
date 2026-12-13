@@ -10,7 +10,7 @@ export function CareerTimeline({ items }: { items: readonly CareerItem[] }) {
   const count = items.length;
 
   return (
-    <ol className="mx-auto mt-14 max-w-3xl">
+    <ol className="mt-14 mr-auto max-w-3xl">
       {items.map((item, i) => (
         <li
           key={item.year}
