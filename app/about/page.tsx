@@ -122,7 +122,7 @@ export default function AboutPage() {
       <SiteHeader />
 
       <main>
-        <section className="relative overflow-hidden bg-cream px-[8%] pb-20 pt-0 text-center text-ink sm:px-10 lg:px-16">
+        <section className="relative overflow-hidden bg-cream px-[8%] pb-10 pt-0 text-center text-ink sm:px-10 lg:px-16">
           <TricolorRibbon corner="tl" />
           <div className="relative z-10 pt-20 sm:pt-24">
             <SectionLabel>ABOUT</SectionLabel>
@@ -158,14 +158,14 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="bg-cream px-[8%] py-20 text-ink sm:px-10 lg:px-16">
+        <section className="bg-cream px-[8%] pb-10 pt-10 text-ink sm:px-10 lg:px-16">
           <div className="mx-auto max-w-5xl">
             <SectionHeadingRow ja="できること" en="SKILL" />
             <SkillGrid />
           </div>
         </section>
 
-        <section className="relative bg-cream px-[8%] py-20 text-ink sm:px-10 lg:px-16">
+        <section className="relative bg-cream px-[8%] pb-20 pt-10 text-ink sm:px-10 lg:px-16">
           <div
             className="pointer-events-none absolute inset-0 overflow-hidden"
             aria-hidden
