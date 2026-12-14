@@ -188,33 +188,55 @@ export default async function WorkDetailPage({ params }: WorkDetailProps) {
 
             <nav
               aria-label="前後の制作物"
-              className="mt-12 grid grid-cols-2 gap-4 text-left"
+              className="mt-12 grid gap-4 text-left sm:grid-cols-2"
             >
               {prev ? (
                 <a
                   href={workHref(prev.id)}
-                  className="group min-w-0 hover:text-orange"
+                  aria-label={`前へ: ${prev.title}`}
+                  className="group flex min-w-0 items-center gap-3 border border-ink/25 bg-cream/60 px-3 py-3 transition-colors hover:border-orange sm:gap-4 sm:px-4"
                 >
-                  <span className="font-heading text-[11px] tracking-[0.25em] text-ink/45 group-hover:text-orange">
-                    ← 前へ
+                  <span
+                    aria-hidden
+                    className="text-2xl leading-none text-ink/35 transition-colors group-hover:text-orange"
+                  >
+                    ‹
                   </span>
-                  <span className="mt-2 block truncate text-sm">{prev.title}</span>
+                  <WorkVisual
+                    src={prev.image}
+                    alt=""
+                    className="aspect-[16/10] w-24 shrink-0 sm:w-28"
+                  />
+                  <span className="min-w-0 flex-1 text-center text-sm leading-6">
+                    {prev.title}
+                  </span>
                 </a>
               ) : (
-                <span />
+                <span className="hidden sm:block" />
               )}
               {next ? (
                 <a
                   href={workHref(next.id)}
-                  className="group min-w-0 text-right hover:text-orange"
+                  aria-label={`次へ: ${next.title}`}
+                  className="group flex min-w-0 items-center gap-3 border border-ink/25 bg-cream/60 px-3 py-3 transition-colors hover:border-orange sm:gap-4 sm:px-4"
                 >
-                  <span className="font-heading text-[11px] tracking-[0.25em] text-ink/45 group-hover:text-orange">
-                    次へ →
+                  <span className="min-w-0 flex-1 text-center text-sm leading-6">
+                    {next.title}
                   </span>
-                  <span className="mt-2 block truncate text-sm">{next.title}</span>
+                  <WorkVisual
+                    src={next.image}
+                    alt=""
+                    className="aspect-[16/10] w-24 shrink-0 sm:w-28"
+                  />
+                  <span
+                    aria-hidden
+                    className="text-2xl leading-none text-ink/35 transition-colors group-hover:text-orange"
+                  >
+                    ›
+                  </span>
                 </a>
               ) : (
-                <span />
+                <span className="hidden sm:block" />
               )}
             </nav>
 

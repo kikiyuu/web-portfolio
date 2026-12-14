@@ -29,7 +29,7 @@ function WorkNav({ stacked = false }: { stacked?: boolean }) {
         className={
           stacked
             ? "mt-4 flex flex-col gap-3 text-left"
-            : "flex flex-wrap justify-center gap-x-5 gap-y-2"
+            : "flex flex-wrap justify-center gap-2"
         }
       >
         {workCategories.map((category) => {
@@ -44,7 +44,7 @@ function WorkNav({ stacked = false }: { stacked?: boolean }) {
                 className={
                   stacked
                     ? "flex items-baseline justify-between gap-3 text-sm transition-colors hover:text-orange"
-                    : "whitespace-nowrap text-sm tracking-wide text-ink/75 transition-colors hover:text-orange"
+                    : "inline-flex min-h-10 items-center whitespace-nowrap rounded-full border border-ink/25 px-4 py-2 text-sm tracking-wide text-ink/80 transition-colors hover:border-orange hover:text-orange active:border-orange active:text-orange"
                 }
               >
                 <span>{category.label}</span>
@@ -86,7 +86,7 @@ export default function WorkPage() {
                 </h1>
               </div>
 
-              <div className="mt-8 overflow-x-auto lg:hidden">
+              <div className="mt-8 lg:hidden">
                 <WorkNav />
               </div>
 

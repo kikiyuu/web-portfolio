@@ -20,31 +20,13 @@ export const metadata: Metadata = {
     "木暮裕也について — 自己紹介・スキル・経歴・趣味・ビジョン・お問い合わせ",
 };
 
-/** 新しい順。company が同じ項目は同一の所属（転職ではない） */
+/** 古い順（上が最古・最後が来年1月からの予定）。company は所属が変わる最初の項目だけに付ける（省略＝直前と同じ所属の続き・転職ではない） */
 const careers = [
   {
-    year: "NOW",
-    company: "金融IT企業",
-    title: "自治体向けPKGシステムの運用へ",
-    body: "自治体向けのパッケージ（PKG）システムの運用に携わります。",
-  },
-  {
-    year: "2026~",
-    company: "金融IT企業",
-    title: "開発からCoE補佐に",
-    body: "客先の信託銀行に常駐し、UI標準や脆弱性対策のルール整備をサポート。",
-  },
-  {
-    year: "2025",
-    company: "金融IT企業",
-    title: "WEB経験を活かし、ITエンジニアへ",
-    body: "金融系システム開発へ。保険・信託銀行案件で要件定義からリリースまでを経験し、React / TypeScript / Java / Spring で画面改修にも携わりました。",
-  },
-  {
-    year: "2023",
-    company: "WEB制作会社",
-    title: "初のIT転職、WEB制作会社へ",
-    body: "WordPress・TYPO3・Movable Type でサイトの構築・運用に従事。新規構築から、客先常駐での更新・運用保守まで担当しました。",
+    year: "2017",
+    company: "携帯販売代理店",
+    title: "キノコの携帯ショップに勤務",
+    body: "大学卒業後、携帯販売代理店にて携帯端末の販売に従事。クレジットカード・光回線・サブスクの提案や、販売戦略の考案なども経験しました。",
   },
   {
     year: "2022",
@@ -53,10 +35,26 @@ const careers = [
     body: "Web動画クリエイターコースで、HTML / CSS・jQuery・デザイン・動画編集の基礎を学びました。",
   },
   {
-    year: "2017",
-    company: "携帯販売代理店",
-    title: "キノコの携帯ショップに勤務",
-    body: "大学卒業後、接客・販売に従事。後半はCM補佐として、スタッフサポートや数値管理も経験しました。",
+    year: "2023",
+    company: "WEB制作会社",
+    title: "初のIT転職、WEB制作会社へ",
+    body: "WordPress・TYPO3・Movable Type でサイトの構築・運用に従事。新規構築から、客先常駐での更新・運用保守まで担当しました。",
+  },
+  {
+    year: "2025",
+    company: "金融IT企業",
+    title: "WEB経験を活かし、ITエンジニアへ",
+    body: "金融系システム開発へ。保険・信託銀行案件で要件定義からリリースまでを経験し、React / TypeScript / Java / Spring で画面改修にも携わりました。",
+  },
+  {
+    year: "2026",
+    title: "開発からCoE補佐に",
+    body: "数名体制のCoE補佐として、システム開発の標準化や品質向上を支援。UI標準や脆弱性対策のルール整備、実装ガイドの整理などに携わっています。",
+  },
+  {
+    year: "2027~",
+    title: "自治体向けPKGシステムの運用へ",
+    body: "1月から、自治体向けのパッケージ（PKG）システムの運用に携わる予定です。",
   },
 ] as const;
 
@@ -147,7 +145,7 @@ export default function AboutPage() {
                 </div>
                 <div className="relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden lg:mx-0 lg:w-[48%] lg:max-w-none">
                   <Image
-                    src="/products/top_about.jpg"
+                    src="/products/about_about.jpg"
                     alt="自分について"
                     fill
                     className="object-cover object-center"

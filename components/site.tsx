@@ -334,10 +334,16 @@ export const skillLevelLabels = [
 
 export const skills = [
   {
-    name: "HTML / CSS",
-    note: "コーディング・レスポンシブ",
+    name: "HTML5",
+    note: "マークアップ・コーディング",
     level: 4,
     icon: "html",
+  },
+  {
+    name: "CSS3",
+    note: "スタイリング・レスポンシブ",
+    level: 4,
+    icon: "css",
   },
   {
     name: "JavaScript / jQuery",
@@ -372,7 +378,7 @@ export const skills = [
   {
     name: "Illustrator / Photoshop",
     note: "画像加工・デザイン補助",
-    level: 2,
+    level: 3,
     icon: "design",
   },
   {
@@ -409,6 +415,13 @@ function SkillIcon({ id }: { id: SkillIconId }) {
         <svg {...common}>
           <path d="M4 3h16l-1.5 17L12 22l-6.5-2L4 3z" />
           <path d="M8 8h8l-.4 4.5H9.2l.2 2.2L12 15.5l2.5-.7.2-1.8" />
+        </svg>
+      );
+    case "css":
+      return (
+        <svg {...common}>
+          <path d="M4 3h16l-1.5 17L12 22l-6.5-2L4 3z" />
+          <path d="M16 8H8.4l.3 3.6h6.7l-.4 4-3 .9-3-.9-.2-2" />
         </svg>
       );
     case "js":
