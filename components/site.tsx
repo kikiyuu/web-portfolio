@@ -34,8 +34,9 @@ export const menus = [
 
 export const workCategories = [
   { id: "web", label: "WEBサイト制作" },
-  { id: "update", label: "WEBサイト・更新" },
+  { id: "update", label: "WEBサイト更新" },
   { id: "app", label: "スマホアプリ開発" },
+  { id: "ai", label: "AI駆動開発" },
 ] as const;
 
 export const works = [
@@ -96,7 +97,7 @@ export const works = [
     id: "8",
     n: "05",
     category: "web",
-    tag: "Webサイト制作",
+    tag: "Webサイト改修",
     title: "SCRUM INC",
     summary: "スクラムの女性ページです",
     scope: "コーディング",
@@ -109,7 +110,7 @@ export const works = [
     id: "9",
     n: "06",
     category: "web",
-    tag: "Webサイト制作",
+    tag: "Webサイト改修",
     title: "チェプラファーム",
     summary:
       "チェプラファームは、エッセンシャルメディスンを引き継ぎ、届ける 承継事業のスペシャリティーファーマです。",
@@ -216,8 +217,24 @@ export const works = [
     detailHeight: 578,
     logoImage: "/products/work/app_img_01_logo.png",
     logoConcept:
-      "イスラムのドームと、日本をイメージした桜、スキャンを重ねたアプリアイコンです。",
+      "イスラムのドームと、日本をイメージした桜、スキャンを重ねたアプリアイコン",
     naturalImages: true,
+  },
+  {
+    id: "14",
+    n: "14",
+    category: "ai",
+    tag: "AI駆動開発",
+    title: "YUYA KIGURE Portfolio",
+    summary:
+      "本ポートフォリオサイト。Cursor活用し、企画・デザイン・実装を進めた個人サイトです。",
+    scope: "企画・デザイン調整・実装（AI協働）",
+    tools: "Cursor",
+    url: "https://kigubox-portfolio.vercel.app",
+    image: "/products/work/w_ai_img_01.png",
+    detailImage: "/products/work/w_ai_img_01_detail.png",
+    detailWidth: 1265,
+    detailHeight: 3293,
   },
 ] as const;
 
@@ -904,6 +921,25 @@ export function WorkDetailCapture({
         sizes="(min-width: 768px) 48rem, 100vw"
       />
     </div>
+  );
+}
+
+/** 作品の番号 + タグ（カテゴリ表示）。HOME / 一覧 / 詳細で共通。色は全カテゴリ統一 */
+export function WorkTag({
+  n,
+  tag,
+  className = "mt-4",
+}: {
+  n: string;
+  tag: string;
+  className?: string;
+}) {
+  return (
+    <p className={className}>
+      <span className="inline-block rounded-full bg-orange px-2.5 py-0.5 text-[10px] font-medium tracking-[0.08em] text-white">
+        {n} {tag}
+      </span>
+    </p>
   );
 }
 

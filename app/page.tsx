@@ -9,6 +9,7 @@ import {
   Tricolor,
   TricolorRibbon,
   WorkImage,
+  WorkTag,
   blogs,
   workHref,
   works,
@@ -66,8 +67,7 @@ export default function Home() {
               </h2>
               <p className="mx-auto mt-6 max-w-md text-sm leading-8 lg:mx-0">
                 大学卒業後、携帯販売、Web制作会社での制作・更新業務を経て、現在は金融業界でITエンジニアとして活動。
-                異なる分野での経験を通じて培った対応力を活かし、常に新しいことへの挑戦を大切にしています。
-                変化を恐れず、学び続け、カタチにする。
+                異なる分野での経験を通じて培った対応力を活かし、新しいことへの挑戦を大切にしています。
               </p>
               <a
                 href="/about"
@@ -90,8 +90,7 @@ export default function Home() {
               これまでの制作実績
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-foreground/75">
-              Webサイト制作を中心に、LP制作・コーポレートサイトなど、
-              幅広いジャンルのコーディングを手がけています。
+              Webサイト制作、Webサイト更新やスマホアプリ開発の成果物を掲載
             </p>
           </div>
           <div className="relative z-10 mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-8 sm:grid-cols-3">
@@ -111,10 +110,8 @@ export default function Home() {
                     "imageHeight" in item ? item.imageHeight : undefined
                   }
                 />
-                <p className="mt-4 font-heading text-[11px] tracking-[0.2em] text-orange">
-                  {item.n} {item.tag}
-                </p>
-                <h3 className="mt-1 font-sans text-base sm:text-lg">
+                <WorkTag n={item.n} tag={item.tag} />
+                <h3 className="mt-1.5 font-sans text-base sm:text-lg">
                   {item.title}
                 </h3>
               </article>

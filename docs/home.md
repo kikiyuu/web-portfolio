@@ -30,6 +30,7 @@
 
 - 背景: ネイビー想定
 - 最大 6 件をグリッド表示（スライダーなし）
+- 作品タグは一覧・詳細と同じオレンジ塗りピル（`WorkTag`）
 - スマホの左右余白はサイト共通の `px-[8%]`（[common.md](./common.md)）
 - VIEW ALL WORKS → `/work`
 - 詳細は [work.md](./work.md)

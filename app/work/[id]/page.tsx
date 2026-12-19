@@ -10,6 +10,7 @@ import {
   SiteHeader,
   TricolorRibbon,
   WorkDetailCapture,
+  WorkTag,
   WorkVisual,
   getWork,
   workHref,
@@ -107,9 +108,7 @@ export default async function WorkDetailPage({ params }: WorkDetailProps) {
           <article className="relative z-10 mx-auto max-w-3xl px-0 pt-14 pb-20 text-center">
             <SectionLabel>WORK</SectionLabel>
             <h1 className="font-sans text-2xl sm:text-3xl">{work.title}</h1>
-            <p className="mt-3 font-heading text-[11px] tracking-[0.2em] text-orange">
-              {work.n} {work.tag}
-            </p>
+            <WorkTag n={work.n} tag={work.tag} className="mt-3" />
 
             <div className="mt-10">
               <WorkVisual
@@ -135,11 +134,30 @@ export default async function WorkDetailPage({ params }: WorkDetailProps) {
                     {label === "URL" ? (
                       <a
                         href={values.URL}
-                        className="hover:text-orange"
+                        className="group/url inline-flex items-center gap-2 text-orange transition-colors hover:text-ink"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        {urlLabel}
+                        <span className="break-all underline decoration-orange/50 underline-offset-4 group-hover/url:decoration-ink/40">
+                          {urlLabel}
+                        </span>
+                        <span
+                          aria-hidden
+                          className="inline-grid size-5 shrink-0 place-items-center border border-orange text-orange transition-colors group-hover/url:border-ink group-hover/url:text-ink"
+                        >
+                          <svg
+                            viewBox="0 0 16 16"
+                            className="size-3"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.6"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <path d="M4.5 11.5 11.5 4.5" />
+                            <path d="M6.5 4.5h5v5" />
+                          </svg>
+                        </span>
                       </a>
                     ) : (
                       values[label]

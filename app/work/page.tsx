@@ -7,6 +7,7 @@ import {
   SiteHeader,
   TricolorRibbon,
   WorkImage,
+  WorkTag,
   workCategories,
   workHref,
   works,
@@ -14,7 +15,8 @@ import {
 
 export const metadata: Metadata = {
   title: "Work | Yuya Kigure Portfolio Site",
-  description: "これまでの制作実績 — Webサイト制作・更新・スマホアプリ開発",
+  description:
+    "これまでの制作実績 — Webサイト制作・更新・スマホアプリ開発・AI駆動開発",
 };
 
 function WorkNav({ stacked = false }: { stacked?: boolean }) {
@@ -107,38 +109,42 @@ export default function WorkPage() {
                       }
                     >
                       <SectionHeadingRow ja={category.label} size="sm" />
-                      <ul className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2">
-                        {items.map((item) => (
-                          <li key={item.id} className="text-center">
-                            <WorkImage
-                              title={item.title}
-                              href={workHref(item.id)}
-                              src={item.image}
-                              floatOnHover
-                              natural={
-                                "naturalImages" in item &&
-                                item.naturalImages === true
-                              }
-                              width={
-                                "imageWidth" in item
-                                  ? item.imageWidth
-                                  : undefined
-                              }
-                              height={
-                                "imageHeight" in item
-                                  ? item.imageHeight
-                                  : undefined
-                              }
-                            />
-                            <p className="mt-4 font-heading text-[11px] tracking-[0.2em] text-orange">
-                              {item.n} {item.tag}
-                            </p>
-                            <h3 className="mt-1 font-sans text-base">
-                              {item.title}
-                            </h3>
-                          </li>
-                        ))}
-                      </ul>
+                      {items.length === 0 ? (
+                        <p className="mt-10 text-left text-sm leading-7 text-ink/70">
+                          コンテンツ準備中です。
+                        </p>
+                      ) : (
+                        <ul className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2">
+                          {items.map((item) => (
+                            <li key={item.id} className="text-center">
+                              <WorkImage
+                                title={item.title}
+                                href={workHref(item.id)}
+                                src={item.image}
+                                floatOnHover
+                                natural={
+                                  "naturalImages" in item &&
+                                  item.naturalImages === true
+                                }
+                                width={
+                                  "imageWidth" in item
+                                    ? item.imageWidth
+                                    : undefined
+                                }
+                                height={
+                                  "imageHeight" in item
+                                    ? item.imageHeight
+                                    : undefined
+                                }
+                              />
+                              <WorkTag n={item.n} tag={item.tag} />
+                              <h3 className="mt-1.5 font-sans text-base">
+                                {item.title}
+                              </h3>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </section>
                   );
                 })}
