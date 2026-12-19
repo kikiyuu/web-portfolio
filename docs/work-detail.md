@@ -184,7 +184,7 @@
 - アプリロゴ: `/products/work/app_img_01_logo.png`（サンプルの上に表示）
 - ロゴコンセプト: イスラムのドームと、日本をイメージした桜、スキャンを重ねたアプリアイコン
 
-### YUYA KIGURE Portfolio
+### PORTFOLIO SITE
 
 - id: `14` / n: `14`
 - カテゴリ: `ai` / タグ: AI駆動開発

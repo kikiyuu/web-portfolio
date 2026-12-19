@@ -225,7 +225,7 @@ export const works = [
     n: "14",
     category: "ai",
     tag: "AI駆動開発",
-    title: "YUYA KIGURE Portfolio",
+    title: "PORTFOLIO SITE",
     summary:
       "本ポートフォリオサイト。Cursor活用し、企画・デザイン・実装を進めた個人サイトです。",
     scope: "企画・デザイン調整・実装（AI協働）",
