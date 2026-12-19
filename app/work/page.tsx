@@ -31,7 +31,7 @@ function WorkNav({ stacked = false }: { stacked?: boolean }) {
         className={
           stacked
             ? "mt-4 flex flex-col gap-3 text-left"
-            : "flex flex-wrap justify-center gap-2"
+            : "mx-auto grid max-w-sm grid-cols-2 gap-2 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center"
         }
       >
         {workCategories.map((category) => {
@@ -46,7 +46,7 @@ function WorkNav({ stacked = false }: { stacked?: boolean }) {
                 className={
                   stacked
                     ? "flex items-baseline justify-between gap-3 text-sm transition-colors hover:text-orange"
-                    : "inline-flex min-h-10 items-center whitespace-nowrap rounded-full border border-ink/25 px-4 py-2 text-sm tracking-wide text-ink/80 transition-colors hover:border-orange hover:text-orange active:border-orange active:text-orange"
+                    : "flex min-h-10 w-full items-center justify-center whitespace-nowrap rounded-full border border-ink/25 px-3 py-2 text-sm tracking-wide text-ink/80 transition-colors hover:border-orange hover:text-orange active:border-orange active:text-orange sm:inline-flex sm:w-auto sm:px-4"
                 }
               >
                 <span>{category.label}</span>
