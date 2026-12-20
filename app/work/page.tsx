@@ -82,7 +82,7 @@ export default function WorkPage() {
           <div className="relative z-10 mx-auto grid max-w-6xl gap-12 pt-14 lg:grid-cols-[minmax(0,1fr)_15rem] lg:items-start lg:gap-x-14">
             <div className="min-w-0">
               <div className="text-center">
-                <SectionLabel>WORK</SectionLabel>
+                <SectionLabel wide>WORK</SectionLabel>
                 <h1 className="font-sans text-2xl sm:text-3xl">
                   これまでの制作実績
                 </h1>

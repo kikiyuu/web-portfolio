@@ -87,7 +87,7 @@ export default function Home() {
         >
           <NightSky />
           <div className="relative z-10 text-center">
-            <SectionLabel>WORK</SectionLabel>
+            <SectionLabel wide>WORK</SectionLabel>
             <h2 className="font-sans text-2xl sm:text-3xl">
               これまでの制作実績
             </h2>

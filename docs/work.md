@@ -6,6 +6,7 @@
 ## レイアウト
 
 - 左上・右下に帯（トリコロールリボン）
+- 英字ラベル `WORK` は字間を広め（`tracking-[0.55em]`）。末尾の字間分は左 padding で中央を保つ
 - 帯クリップは `absolute inset-0 overflow-hidden` の別レイヤー（sticky 無効化防止。詳細は [common.md](./common.md)）
 - パンくずなし（詳細のみ。仕様は [common.md](./common.md) / [work-detail.md](./work-detail.md)）
 - **2 カラム**

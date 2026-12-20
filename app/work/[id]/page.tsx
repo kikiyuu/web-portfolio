@@ -106,7 +106,7 @@ export default async function WorkDetailPage({ params }: WorkDetailProps) {
             ]}
           />
           <article className="relative z-10 mx-auto max-w-3xl px-0 pt-14 pb-20 text-center">
-            <SectionLabel>WORK</SectionLabel>
+            <SectionLabel wide>WORK</SectionLabel>
             <h1 className="font-sans text-2xl sm:text-3xl">{work.title}</h1>
             <WorkTag n={work.n} tag={work.tag} className="mt-3" />
 

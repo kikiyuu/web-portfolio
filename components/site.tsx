@@ -549,11 +549,21 @@ export function Placeholder({ className = "" }: { className?: string }) {
   );
 }
 
-export function SectionLabel({ children }: { children: string }) {
+export function SectionLabel({
+  children,
+  wide = false,
+}: {
+  children: string;
+  wide?: boolean;
+}) {
   return (
-    <p className="mb-3 font-heading text-[11px] tracking-[0.35em] uppercase">
+    <p
+      className={`mb-3 font-heading text-[11px] uppercase ${
+        wide ? "tracking-[0.55em]" : "tracking-[0.35em]"
+      }`}
+    >
       <span className="inline-block h-px w-8 translate-y-[-4px] bg-current opacity-40" />
-      <span className="mx-3">{children}</span>
+      <span className={`mx-3 ${wide ? "pl-[0.55em]" : ""}`}>{children}</span>
       <span className="inline-block h-px w-8 translate-y-[-4px] bg-current opacity-40" />
     </p>
   );
