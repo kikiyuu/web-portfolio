@@ -46,17 +46,18 @@
   - ★★☆☆ 対応可能
   - ★★★☆ 実務経験あり
   - ★★★★ 得意分野
+- 一覧は **星の多い順**（★★★★ → ★☆☆☆）。同じ星の中は下記の並びを保つ
 - 一覧（`skills` in `components/site.tsx`）:
   - HTML5（得意分野）— マークアップ・コーディング
   - CSS3（得意分野）— スタイリング・レスポンシブ
-  - JavaScript / jQuery（対応可能）— フロントの動き・UI
   - CMS（実務経験あり）— WordPress / TYPO3 / Movable Type（1 行にまとめる。アイコンは WordPress）
   - Java / Spring（実務経験あり）— 業務Web・サーバーサイド
   - FlutterFlow（実務経験あり）— アプリ制作
   - React / TypeScript（実務経験あり）— 画面改修・フロント実装
   - Illustrator / Photoshop（実務経験あり）— 画像加工・デザイン補助
-  - Premiere Pro / After Effects（学習経験あり）— 動画編集・モーション基礎（1 行にまとめる。アイコンは Premiere）
   - SQL（実務経験あり）— データ抽出・集計
+  - JavaScript / jQuery（対応可能）— フロントの動き・UI
+  - Premiere Pro / After Effects（学習経験あり）— 動画編集・モーション基礎（1 行にまとめる。アイコンは Premiere）
 
 ## Career
 

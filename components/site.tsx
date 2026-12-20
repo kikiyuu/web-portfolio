@@ -363,12 +363,6 @@ export const skills = [
     icon: "css",
   },
   {
-    name: "JavaScript / jQuery",
-    note: "フロントの動き・UI",
-    level: 2,
-    icon: "js",
-  },
-  {
     name: "CMS",
     note: "WordPress / TYPO3 / Movable Type",
     level: 3,
@@ -399,16 +393,22 @@ export const skills = [
     icon: "design",
   },
   {
-    name: "Premiere Pro / After Effects",
-    note: "動画編集・モーション基礎",
-    level: 1,
-    icon: "premiere",
-  },
-  {
     name: "SQL",
     note: "データ抽出・集計",
     level: 3,
     icon: "sql",
+  },
+  {
+    name: "JavaScript / jQuery",
+    note: "フロントの動き・UI",
+    level: 2,
+    icon: "js",
+  },
+  {
+    name: "Premiere Pro / After Effects",
+    note: "動画編集・モーション基礎",
+    level: 1,
+    icon: "premiere",
   },
 ] as const;
 
@@ -834,23 +834,25 @@ export function SkillGrid() {
   return (
     <div className="mx-auto mt-12 max-w-3xl">
       <ul className="grid gap-x-12 gap-y-6 sm:grid-cols-2">
-        {skills.map((skill) => (
-          <li
-            key={skill.name}
-            className="flex items-start justify-between gap-4 text-left"
-          >
-            <div className="flex min-w-0 items-start gap-3">
-              <SkillIcon id={skill.icon} />
-              <div className="min-w-0">
-                <p className="text-sm sm:text-[0.95rem]">{skill.name}</p>
-                <p className="mt-1 text-xs leading-relaxed text-ink/55">
-                  {skill.note}
-                </p>
+        {[...skills]
+          .sort((a, b) => b.level - a.level)
+          .map((skill) => (
+            <li
+              key={skill.name}
+              className="flex items-start justify-between gap-4 text-left"
+            >
+              <div className="flex min-w-0 items-start gap-3">
+                <SkillIcon id={skill.icon} />
+                <div className="min-w-0">
+                  <p className="text-sm sm:text-[0.95rem]">{skill.name}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-ink/55">
+                    {skill.note}
+                  </p>
+                </div>
               </div>
-            </div>
-            <SkillStars level={skill.level} />
-          </li>
-        ))}
+              <SkillStars level={skill.level} />
+            </li>
+          ))}
       </ul>
       <ul className="mt-10 flex flex-wrap gap-x-5 gap-y-2 text-[11px] text-ink/50">
         {skillLevelLabels.map((label, i) => (
