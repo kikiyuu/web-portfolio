@@ -16,12 +16,13 @@
   - 右: サイドバー（Category / Archive）
 - 背景: `paper`（`#faf9f6`）。真っ白ではなく、額縁内側と同系の温かい紙色。クリームより可読性優先
 - Category・Archive をクリック → 一覧を該当フィルター状態で表示
-  - 例: 「暮らしと思考」→ `/blog?category=...`
+  - 例: 「考えたこと」→ `/blog?category=life`
   - 例: 「2026年」→ `/blog?year=2026`
 
 ## SNS アイコン
 
-- Instagram / X / note（将来リンク想定、現状は遷移なし）
+- Instagram / X（準備中・遷移なし）、note（https://note.com/key209 ・別タブ）
+- note アイコンは公式の n マーク
 - **上下どちらか一方のみ**（重複表示しない）
 - 配置: 本文下（BACK TO BLOG と同じフッタ行）
 - タイトル直下（日付横）には置かない
@@ -36,14 +37,15 @@
 
 ## 記事データ
 
-- `content/blog/details_*.tsx`（React / JSX）
-- 新規は `_template.tsx` をコピー → `index.ts` の `allBlogs` に追加
-- 公開制御: `published`（`false` で非公開・省略/`true` で公開）。非公開記事の `/blog/[id]` は 404。詳細は [blog.md](./blog.md)
+- `content/blog/details_*.md`（記事 1 本 = MD 1 ファイル）
+- 新規は `_template.md` をコピーして `details_N.md` を作る。`details_*.md` は自動で読み込む
+- 公開制御: frontmatter の `published`（`false` で非公開・省略/`true` で公開）。非公開記事の `/blog/[id]` は 404。詳細は [blog.md](./blog.md)
 - 現状のサンプルはカテゴリ 1 本ずつ（**すべて `published: false`**）（`details_1` 本の読書 / `details_2` AIキャリア / `details_5` 結婚式）。本文は仮テキスト、画像はテーマ別（`life-book-*` / `career-ai-*` / `wedding-*`）
-- メタ: `id` / `category` / `title` / `date` / `image` / `excerpt` / `published`
-- 本文: `Content` 内を HTML 風に編集
-  - `<P>` 段落
-  - `<Img src alt />` 単体画像
-  - `<Row><Img /><Img /></Row>` 2カラム
-- 部品定義: `content/blog/blocks.tsx`（`definePost` / `P` / `Img` / `Row`）
+- プライベートは `details_5.md` を編集して書く。考えたこと・仕事は未公開のまま（一覧で該当カテゴリを選ぶと「記事は準備中です。」）
+- メタ（frontmatter）: `id` / `category` / `title` / `date` / `image` / `excerpt` / `published`
+- 本文: Markdown。段落は空行で区切る
+- 画像は HTML ではめ込む
+  - `<img src="..." alt="..." />` 単体画像
+  - `<div class="blog-row"><img ... /><img ... /></div>` 2カラム
+- HTML ブロックの前後は空行を入れる
 - カバー画像: `image`（`public/products/blog/`）

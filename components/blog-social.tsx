@@ -1,6 +1,6 @@
 /**
- * 将来 Instagram / X / note と連携する想定のアイコン列。
- * いまは遷移なし（リンク未設定）。URLが決まったら href を足す。
+ * Instagram / X / note のアイコン列。
+ * href があるものだけリンク。未設定は準備中表示。
  */
 const networks = [
   {
@@ -26,32 +26,62 @@ const networks = [
   {
     id: "note",
     label: "note",
+    href: "https://note.com/key209",
     icon: (
-      <svg viewBox="0 0 24 24" aria-hidden className="size-5 fill-current">
-        <path d="M6.2 4.5h8.3c2.9 0 4.7 1.7 4.7 4.4v6.2c0 2.7-1.8 4.4-4.7 4.4H6.2V4.5Zm2.3 2.1v10.8h5.8c1.6 0 2.5-.9 2.5-2.4V8.9c0-1.5-.9-2.3-2.5-2.3H8.5Z" />
+      // note 公式の n マーク（小さい正円アイコン向け）
+      <svg viewBox="0 0 24 24" aria-hidden className="size-4 fill-current">
+        <path d="M0 .279c4.623 0 10.953-.235 15.498-.117 6.099.156 8.39 2.813 8.468 9.374.077 3.71 0 14.335 0 14.335h-6.598c0-9.296.04-10.83 0-13.759-.078-2.578-.814-3.807-2.795-4.041-2.097-.235-7.975-.04-7.975-.04v17.84H0Z" />
       </svg>
     ),
   },
 ] as const;
 
-export function BlogSocialLinks({ className = "" }: { className?: string }) {
+export function BlogSocialLinks({
+  className = "",
+  tone = "ink",
+  onNavigate,
+}: {
+  className?: string;
+  tone?: "ink" | "footer";
+  onNavigate?: () => void;
+}) {
+  const iconClass =
+    tone === "footer"
+      ? "inline-flex size-9 items-center justify-center rounded-full border border-foreground/25 text-foreground/80 transition-colors hover:border-orange hover:text-orange"
+      : "inline-flex size-10 items-center justify-center rounded-full border border-ink/20 text-ink/70 transition-colors hover:border-orange hover:text-orange";
+
   return (
-    <ul
-      className={`flex items-center gap-3 ${className}`}
-      aria-label="SNS（準備中）"
-    >
-      {networks.map((network) => (
-        <li key={network.id}>
-          <span
-            role="img"
-            aria-label={`${network.label}（準備中）`}
-            title={`${network.label}（準備中）`}
-            className="inline-flex size-10 items-center justify-center rounded-full border border-ink/20 text-ink/70"
-          >
-            {network.icon}
-          </span>
-        </li>
-      ))}
+    <ul className={`flex items-center gap-3 ${className}`} aria-label="SNS">
+      {networks.map((network) => {
+        const pending = !("href" in network && network.href);
+
+        return (
+          <li key={network.id}>
+            {pending ? (
+              <span
+                role="img"
+                aria-label={`${network.label}（準備中）`}
+                title={`${network.label}（準備中）`}
+                className={iconClass}
+              >
+                {network.icon}
+              </span>
+            ) : (
+              <a
+                href={network.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={network.label}
+                title={network.label}
+                className={iconClass}
+                onClick={onNavigate}
+              >
+                {network.icon}
+              </a>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }

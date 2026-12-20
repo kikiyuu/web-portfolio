@@ -1,9 +1,7 @@
-import type { ComponentType } from "react";
-
 export const blogCategories = [
   { id: "all", label: "All" },
-  { id: "life", label: "暮らしと思考" },
-  { id: "career", label: "仕事とキャリア" },
+  { id: "life", label: "考えたこと" },
+  { id: "career", label: "仕事" },
   { id: "private", label: "プライベート" },
 ] as const;
 
@@ -13,7 +11,7 @@ export type BlogCategoryId = Exclude<
 >;
 
 export type BlogPost = {
-  /** URL: /blog/{id} — details_1.tsx なら通常 "1" */
+  /** URL: /blog/{id} — details_1.md なら通常 "1" */
   id: string;
   category: BlogCategoryId;
   title: string;
@@ -24,6 +22,9 @@ export type BlogPost = {
   excerpt?: string;
   /** false で非公開（一覧・Home・詳細・サイトマップから除外）。省略時は公開 */
   published?: boolean;
-  /** 詳細本文（JSX）。`content/blog/blocks` の P / Img / Row で書く */
-  Content: ComponentType;
+};
+
+export type BlogPostDetail = BlogPost & {
+  /** Markdown を HTML にしたもの */
+  html: string;
 };

@@ -8,7 +8,6 @@ import {
   blogCategories,
   blogHref,
   blogListHref,
-  blogs,
   formatBlogDate,
   getBlogArchiveYears,
   getBlogCover,
@@ -23,9 +22,9 @@ function parseCategory(value: string | null): BlogCategoryId {
     : "all";
 }
 
-function parseYear(value: string | null) {
+function parseYear(value: string | null, posts: BlogPost[]) {
   if (!value) return null;
-  return getBlogArchiveYears().includes(value) ? value : null;
+  return getBlogArchiveYears(posts).includes(value) ? value : null;
 }
 
 const perPage = 6;
@@ -74,15 +73,15 @@ function BlogEmpty({ className = "" }: { className?: string }) {
   );
 }
 
-export function BlogCarousel() {
-  if (blogs.length === 0) {
+export function BlogCarousel({ posts }: { posts: BlogPost[] }) {
+  if (posts.length === 0) {
     return <BlogEmpty className="mt-12 mb-4" />;
   }
 
-  return <BlogCarouselInner />;
+  return <BlogCarouselInner posts={posts} />;
 }
 
-function BlogCarouselInner() {
+function BlogCarouselInner({ posts }: { posts: BlogPost[] }) {
   const scrollerRef = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
 
@@ -128,7 +127,7 @@ function BlogCarouselInner() {
           aria-label="ブログ"
           className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {blogs.map((item) => (
+          {posts.map((item) => (
             <li
               key={item.id}
               className="w-full shrink-0 snap-start sm:w-[calc((100%-3rem)/3)]"
@@ -162,18 +161,18 @@ function BlogCarouselInner() {
   );
 }
 
-export function BlogList() {
+export function BlogList({ posts }: { posts: BlogPost[] }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const category = parseCategory(searchParams.get("category"));
-  const year = parseYear(searchParams.get("year"));
+  const year = parseYear(searchParams.get("year"), posts);
   const [page, setPage] = useState(1);
 
   useEffect(() => {
     setPage(1);
   }, [category, year]);
 
-  const items = blogs.filter((item) => {
+  const items = posts.filter((item) => {
     if (category !== "all" && item.category !== category) return false;
     if (year && !item.date.startsWith(year)) return false;
     return true;
@@ -184,10 +183,6 @@ export function BlogList() {
 
   function selectCategory(next: BlogCategoryId) {
     router.replace(blogListHref({ category: next }), { scroll: false });
-  }
-
-  if (blogs.length === 0) {
-    return <BlogEmpty className="mt-12" />;
   }
 
   return (
@@ -222,54 +217,60 @@ export function BlogList() {
         <p className="mt-6 text-sm text-ink/60">{year}年</p>
       ) : null}
 
-      <ul className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-3">
-        {visible.map((item) => (
-          <li key={item.id}>
-            <BlogCard item={item} heading="h2" />
-          </li>
-        ))}
-      </ul>
+      {items.length === 0 ? (
+        <BlogEmpty className="mt-12" />
+      ) : (
+        <>
+          <ul className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-3">
+            {visible.map((item) => (
+              <li key={item.id}>
+                <BlogCard item={item} heading="h2" />
+              </li>
+            ))}
+          </ul>
 
-      <nav
-        aria-label="ページ"
-        className="mt-14 flex items-center justify-center gap-2"
-      >
-        <button
-          type="button"
-          aria-label="前のページ"
-          disabled={current === 1}
-          onClick={() => setPage(current - 1)}
-          className={circleBtn}
-        >
-          ‹
-        </button>
-        {Array.from({ length: pageCount }, (_, index) => index + 1).map(
-          (number) => (
+          <nav
+            aria-label="ページ"
+            className="mt-14 flex items-center justify-center gap-2"
+          >
             <button
-              key={number}
               type="button"
-              aria-current={number === current ? "page" : undefined}
-              onClick={() => setPage(number)}
-              className={`grid size-10 place-items-center rounded-full border text-sm transition-colors ${
-                number === current
-                  ? "border-orange bg-orange text-cream"
-                  : "border-ink/25 hover:border-orange hover:text-orange"
-              }`}
+              aria-label="前のページ"
+              disabled={current === 1}
+              onClick={() => setPage(current - 1)}
+              className={circleBtn}
             >
-              {number}
+              ‹
             </button>
-          ),
-        )}
-        <button
-          type="button"
-          aria-label="次のページ"
-          disabled={current === pageCount}
-          onClick={() => setPage(current + 1)}
-          className={circleBtn}
-        >
-          ›
-        </button>
-      </nav>
+            {Array.from({ length: pageCount }, (_, index) => index + 1).map(
+              (number) => (
+                <button
+                  key={number}
+                  type="button"
+                  aria-current={number === current ? "page" : undefined}
+                  onClick={() => setPage(number)}
+                  className={`grid size-10 place-items-center rounded-full border text-sm transition-colors ${
+                    number === current
+                      ? "border-orange bg-orange text-cream"
+                      : "border-ink/25 hover:border-orange hover:text-orange"
+                  }`}
+                >
+                  {number}
+                </button>
+              ),
+            )}
+            <button
+              type="button"
+              aria-label="次のページ"
+              disabled={current === pageCount}
+              onClick={() => setPage(current + 1)}
+              className={circleBtn}
+            >
+              ›
+            </button>
+          </nav>
+        </>
+      )}
     </>
   );
 }

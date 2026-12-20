@@ -10,13 +10,15 @@ import {
   TricolorRibbon,
   WorkImage,
   WorkTag,
-  blogs,
   workHref,
   works,
 } from "@/components/site";
 import { BlogCarousel } from "@/components/blog-list";
+import { getPublishedBlogs } from "@/content/blog/load";
 
 export default function Home() {
+  const blogs = getPublishedBlogs();
+
   return (
     <div className="flex min-h-svh flex-col">
       <SiteHeader />
@@ -134,7 +136,7 @@ export default function Home() {
           <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-ink/70">
             制作の過程や学びを、これから発信していきます。
           </p>
-          <BlogCarousel />
+          <BlogCarousel posts={blogs} />
           {blogs.length > 0 ? (
             <SectionButton href="/blog" variant="cream">
               READ MORE

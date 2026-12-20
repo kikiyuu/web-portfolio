@@ -17,7 +17,7 @@
 - 左: ロゴ
 - 右: メニュー（Home / About / Work / Blog / Contact）
 - ロゴサイズ: PC `4.5vw` / SP `10.5vw`
-- **スマホ**: ハンバーガーで開く。パネルは中央カード（`94vw` × `94dvh`）。半透明白 `bg-white/55` + blur。**閉じる × は白パネル内右上**（ヘッダーと同じ `px-[8%] py-4`。開時はヘッダーを `pointer-events-none` + パネル `z-[60]` にして確実に押せるようにする）。外側タップ / Escape / リンクでも閉じる（`createPortal`）。中央揃えで **ロゴ（`invert`）→ 罫線（`w-full`・左右 padding 内いっぱい、下に余白）→ Home / About / Work / Blog / Contact（Contact のみ枠線）→ SNS（Instagram / X / note・準備中）**。開いている間は body スクロールロック。開時のヘッダー背景は透明
+- **スマホ**: ハンバーガーで開く。パネルは中央カード（`94vw` × `94dvh`）。半透明白 `bg-white/55` + blur。**閉じる × は白パネル内右上**（ヘッダーと同じ `px-[8%] py-4`。開時はヘッダーを `pointer-events-none` + パネル `z-[60]` にして確実に押せるようにする）。外側タップ / Escape / リンクでも閉じる（`createPortal`）。中央揃えで **ロゴ（`invert`）→ 罫線（`w-full`・左右 padding 内いっぱい、下に余白）→ Home / About / Work / Blog / Contact（Contact のみ枠線）→ SNS（Instagram / X は準備中、note は https://note.com/key209 ）**。開いている間は body スクロールロック。開時のヘッダー背景は透明
 - **`sm` 以上**: 従来どおり横並びテキストメニュー（ハンバーガー非表示）
 
 ## フッター
@@ -25,8 +25,11 @@
 - 全ページに配置
 - 背景: `brown-deep`（`#3d2618`）
 - CONTACT セクションの `brown` より一段暗い（階層を維持）。CONTACT 背景を薄くしてもフッターは連動させない
-- **スマホ**: メニュー非表示。代わりにコピーライト `© 2026 Yuya Kigure`
-- **`sm` 以上**: ロゴ + メニュー（Home / About / Work / Blog / Contact）
+- **スマホ**: メニュー非表示。代わりにコピーライト `© 2026 Yuya Kigure`。SNS はハンバーガーメニュー内
+- **`sm` 以上**: ロゴ + メニュー（Home / About / Work / Blog / Contact）+ 右に SNS（Instagram / X は準備中、note は https://note.com/key209 ）
+- note アイコンは公式の n マーク。小さい正円ボタン内に置く
+- PC の SNS は右下の PAGE TOP と重ならないよう、フッター右に余白を取る
+- PC ヘッダーには SNS を置かない。右固定サイドバーにも置かない
 
 ## CONTACT セクション
 

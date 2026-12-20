@@ -12,26 +12,25 @@ import {
   SiteFooter,
   SiteHeader,
   TricolorRibbon,
-  blogs,
   formatBlogDate,
-  getBlog,
   getBlogCover,
   getBlogExcerpt,
 } from "@/components/site";
+import { getBlogDetail, getPublishedBlogs } from "@/content/blog/load";
 
 type BlogDetailProps = {
   params: Promise<{ id: string }>;
 };
 
 export function generateStaticParams() {
-  return blogs.map((item) => ({ id: item.id }));
+  return getPublishedBlogs().map((item) => ({ id: item.id }));
 }
 
 export async function generateMetadata({
   params,
 }: BlogDetailProps): Promise<Metadata> {
   const { id } = await params;
-  const post = getBlog(id);
+  const post = getBlogDetail(id);
 
   if (!post) {
     return { title: "Blog | Yuya Kigure Portfolio Site" };
@@ -45,7 +44,8 @@ export async function generateMetadata({
 
 export default async function BlogDetailPage({ params }: BlogDetailProps) {
   const { id } = await params;
-  const post = getBlog(id);
+  const post = getBlogDetail(id);
+  const blogs = getPublishedBlogs();
 
   if (!post) {
     notFound();
@@ -97,7 +97,7 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
                 className="mt-10 aspect-[16/10] w-full"
               />
 
-              <BlogBody Content={post.Content} />
+              <BlogBody html={post.html} />
 
               <div className="mt-12 flex flex-col items-start gap-8 border-t border-ink/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
                 <BlogSocialLinks />
@@ -112,6 +112,7 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
 
             <aside className="min-w-0 lg:sticky lg:top-[calc(2rem+4.5vw+0.75rem)] lg:self-start">
               <BlogSidebar
+                posts={blogs}
                 activeCategory={post.category}
                 activeYear={year}
               />

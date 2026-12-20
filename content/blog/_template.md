@@ -1,0 +1,43 @@
+---
+# 新しい記事の作り方
+# 1. このファイルをコピーして details_N.md を作る（例: details_10.md）
+# 2. 下のメタと本文を書き換える
+# 3. 公開は published: true、非公開は false
+# details_*.md は自動で読み込む（index.ts への追加は不要）
+#
+# 本文は Markdown。画像だけ HTML:
+#   <img src="/products/blog/journal.jpg" alt="説明" />
+# 2カラム:
+#   <div class="blog-row">
+#     <img src="..." alt="左" />
+#     <img src="..." alt="右" />
+#   </div>
+id: "0"
+category: life
+title: "記事タイトルをここに"
+date: "2026.01.01"
+image: /products/blog/journal.jpg
+excerpt: "リード文（一覧・meta 用）。本文の先頭と同じでよい。"
+published: false
+---
+
+リード文です。記事の導入をここに書きます。
+
+続きの段落も同じように並べます。
+
+<img src="/products/blog/journal.jpg" alt="本文画像" />
+
+1枚目画像のあとの本文。
+
+自由に段落を足したり減らしたりしてOK。
+
+<div class="blog-row">
+  <img src="/products/blog/blog-desk.jpg" alt="左" />
+  <img src="/products/blog/blog-space.jpg" alt="右" />
+</div>
+
+2カラム画像のあとの本文。
+
+<img src="/products/blog/blog-forest.jpg" alt="本文画像" />
+
+まとめや余韻をここに書きます。

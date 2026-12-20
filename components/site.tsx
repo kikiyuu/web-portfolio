@@ -1,24 +1,22 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
+import { BlogSocialLinks } from "@/components/blog-social";
 import {
   blogCategories,
   blogHref,
   blogListHref,
-  blogs,
   formatBlogDate,
-  getBlog,
   getBlogArchiveYears,
   getBlogCover,
   getBlogExcerpt,
+  type BlogPost,
 } from "@/content/blog";
 
 export {
   blogCategories,
   blogHref,
   blogListHref,
-  blogs,
   formatBlogDate,
-  getBlog,
   getBlogArchiveYears,
   getBlogCover,
   getBlogExcerpt,
@@ -239,14 +237,16 @@ export const works = [
 ] as const;
 
 export function BlogSidebar({
+  posts,
   activeCategory,
   activeYear,
 }: {
-  activeCategory?: (typeof blogs)[number]["category"];
+  posts: BlogPost[];
+  activeCategory?: BlogPost["category"];
   activeYear?: string;
-} = {}) {
+}) {
   const categories = blogCategories.filter((item) => item.id !== "all");
-  const years = getBlogArchiveYears();
+  const years = getBlogArchiveYears(posts);
 
   return (
     <aside className="space-y-10 text-left">
@@ -256,7 +256,7 @@ export function BlogSidebar({
         </h2>
         <ul className="mt-4 space-y-3">
           {categories.map((item) => {
-            const count = blogs.filter(
+            const count = posts.filter(
               (post) => post.category === item.id,
             ).length;
 
@@ -285,7 +285,7 @@ export function BlogSidebar({
         </h2>
         <ul className="mt-4 space-y-3">
           {years.map((year) => {
-            const count = blogs.filter((post) =>
+            const count = posts.filter((post) =>
               post.date.startsWith(year),
             ).length;
 
@@ -736,7 +736,7 @@ export function Breadcrumb({
 export function BlogCategoryBadge({
   categoryId,
 }: {
-  categoryId: (typeof blogs)[number]["category"];
+  categoryId: BlogPost["category"];
 }) {
   const category = blogCategories.find((entry) => entry.id === categoryId);
 
@@ -769,7 +769,7 @@ export function ContactSection() {
 
 export function SiteFooter() {
   return (
-    <footer className="flex flex-col items-center justify-between gap-4 bg-brown-deep px-[8%] py-6 text-xs sm:flex-row sm:px-10">
+    <footer className="flex flex-col items-center justify-between gap-4 bg-brown-deep px-[8%] py-6 text-xs sm:flex-row sm:py-6 sm:pl-10 sm:pr-[calc(2.75rem+9.5vw)]">
       <Logo />
       <nav aria-label="Footer" className="hidden sm:block">
         <ul className="flex flex-wrap justify-center gap-4 font-heading tracking-[0.2em] uppercase sm:gap-6">
@@ -785,7 +785,7 @@ export function SiteFooter() {
       <p className="font-heading text-[11px] tracking-[0.18em] text-foreground/65 sm:hidden">
         © 2026 Yuya Kigure
       </p>
-      <p className="hidden sm:block" aria-hidden />
+      <BlogSocialLinks tone="footer" className="hidden sm:flex" />
     </footer>
   );
 }

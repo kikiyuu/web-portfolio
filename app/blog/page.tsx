@@ -9,11 +9,12 @@ import {
   SiteHeader,
   TricolorRibbon,
 } from "@/components/site";
+import { getPublishedBlogs } from "@/content/blog/load";
 import { getSeason, parseSeason } from "@/lib/season";
 
 export const metadata: Metadata = {
   title: "Blog | Yuya Kigure Portfolio Site",
-  description: "暮らしと思考、仕事とキャリア、プライベートについてのブログ",
+  description: "考えたこと、仕事、プライベートについてのブログ",
 };
 
 export default async function BlogPage({
@@ -23,6 +24,7 @@ export default async function BlogPage({
 }) {
   const { season: seasonParam } = await searchParams;
   const season = parseSeason(seasonParam) ?? getSeason();
+  const blogs = getPublishedBlogs();
 
   return (
     <div className="flex min-h-svh flex-col">
@@ -37,7 +39,7 @@ export default async function BlogPage({
             <SectionLabel>BLOG</SectionLabel>
             <h1 className="font-sans text-2xl sm:text-3xl">ブログ</h1>
             <Suspense fallback={null}>
-              <BlogList />
+              <BlogList posts={blogs} />
             </Suspense>
           </div>
         </section>

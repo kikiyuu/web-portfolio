@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { works, workHref } from "@/components/site";
-import { blogHref, blogs } from "@/content/blog";
+import { blogHref } from "@/content/blog";
+import { getPublishedBlogs } from "@/content/blog/load";
 import { getSiteUrl } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -23,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const blogRoutes = blogs.map((post) => ({
+  const blogRoutes = getPublishedBlogs().map((post) => ({
     url: `${base}${blogHref(post.id)}`,
     lastModified: now,
     changeFrequency: "monthly" as const,

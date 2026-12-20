@@ -110,7 +110,7 @@ export function SiteHeader() {
             </ul>
 
             <div className="mt-12 flex w-full flex-col items-center">
-              <BlogSocialLinks />
+              <BlogSocialLinks onNavigate={() => setOpen(false)} />
             </div>
           </nav>
         </div>
