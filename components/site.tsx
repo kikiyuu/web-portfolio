@@ -9,6 +9,7 @@ import {
   getBlogArchiveYears,
   getBlogCover,
   getBlogExcerpt,
+  type BlogCategoryId,
   type BlogPost,
 } from "@/content/blog";
 
@@ -713,26 +714,32 @@ export function Breadcrumb({
       <ol
         className={
           withRibbon
-            ? "flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-1 pl-[min(32vw,10.5rem)] font-heading text-[11px] tracking-[0.18em] uppercase text-ink/55 sm:pl-40"
-            : "mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-1 font-heading text-[11px] tracking-[0.18em] uppercase text-ink/55"
+            ? "max-w-6xl pl-[min(32vw,10.5rem)] text-[11px] leading-6 text-ink/55 sm:pl-40"
+            : "mx-auto max-w-6xl text-[11px] leading-6 text-ink/55"
         }
       >
-        <li>
+        <li className="inline font-heading tracking-[0.18em] uppercase">
           <a href="/" className="hover:text-orange">
             Home
           </a>
         </li>
         {items.map((item) => (
-          <li key={item.label} className="flex items-center gap-2">
-            <span aria-hidden className="text-ink/30">
+          <li key={item.label} className="inline">
+            <span aria-hidden className="px-2 text-ink/30">
               /
             </span>
             {item.href ? (
-              <a href={item.href} className="hover:text-orange">
+              <a
+                href={item.href}
+                className="font-heading tracking-[0.18em] uppercase hover:text-orange"
+              >
                 {item.label}
               </a>
             ) : (
-              <span className="text-ink/80" aria-current="page">
+              <span
+                className="font-sans tracking-normal text-ink/80 normal-case"
+                aria-current="page"
+              >
                 {item.label}
               </span>
             )}
@@ -742,6 +749,12 @@ export function Breadcrumb({
     </nav>
   );
 }
+
+const blogCategoryBadgeClass: Record<BlogCategoryId, string> = {
+  life: "border-orange/70 bg-orange/10 text-orange",
+  career: "border-brown/55 bg-brown/10 text-brown",
+  private: "border-[#166534]/55 bg-[#166534]/10 text-[#166534]",
+};
 
 export function BlogCategoryBadge({
   categoryId,
@@ -753,7 +766,9 @@ export function BlogCategoryBadge({
   if (!category || category.id === "all") return null;
 
   return (
-    <span className="inline-block w-fit rounded border border-ink/25 px-1.5 py-0.5 text-[11px] leading-none text-ink/70">
+    <span
+      className={`inline-block w-fit rounded border px-1.5 py-0.5 text-[11px] leading-none ${blogCategoryBadgeClass[category.id]}`}
+    >
       {category.label}
     </span>
   );

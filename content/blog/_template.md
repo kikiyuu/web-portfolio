@@ -12,6 +12,10 @@
 #     <img src="..." alt="左" />
 #     <img src="..." alt="右" />
 #   </div>
+# 枠付きの囲み:
+#   <div class="blog-box">
+#     <ul><li>項目</li></ul>
+#   </div>
 id: "0"
 category: life
 title: "記事タイトルをここに"

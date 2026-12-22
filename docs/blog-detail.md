@@ -11,6 +11,9 @@
 ## レイアウト
 
 - パンくずあり（帯あり `withRibbon`）。例: Home / Blog / 記事タイトル
+- パンくずは途中で折り返してよい。区切りの `/` は次の項目と同じ行に置き、行頭に `/` だけが残らないようにする
+- 現在ページの記事タイトルは日本語のまま読めるよう、通常の本文フォントで出す
+- タイトル上のカテゴリー角丸は一覧と同じ色分け（考えたこと=オレンジ、仕事=ブラウン、プライベート=グリーン）。詳細は [blog.md](./blog.md)
 - **2 カラム**
   - 左: 本文
   - 右: サイドバー（Category / Archive）
@@ -40,12 +43,19 @@
 - `content/blog/details_*.md`（記事 1 本 = MD 1 ファイル）
 - 新規は `_template.md` をコピーして `details_N.md` を作る。`details_*.md` は自動で読み込む
 - 公開制御: frontmatter の `published`（`false` で非公開・省略/`true` で公開）。非公開記事の `/blog/[id]` は 404。詳細は [blog.md](./blog.md)
-- 現状のサンプルはカテゴリ 1 本ずつ（**すべて `published: false`**）（`details_1` 本の読書 / `details_2` AIキャリア / `details_5` 結婚式）。本文は仮テキスト、画像はテーマ別（`life-book-*` / `career-ai-*` / `wedding-*`）
-- プライベートは `details_5.md` を編集して書く。考えたこと・仕事は未公開のまま（一覧で該当カテゴリを選ぶと「記事は準備中です。」）
+- 考えたこと: `details_1.md` を公開。タイトルは frontmatter（現在「AI時代に、あえて筆ペンを持ってみた」）。本文の `#` 見出しはページ見出しと重複するため置かない。`##` 見出し・箇条書き・太字・リンクは Markdown のまま
+- 本文の `##` 見出しは太字・やや大きめ・下に細い罫線。見出しの上は `margin-top: 2.25rem`（従来より約 1rem 広い）。本文リンクはオレンジ＋下線。`http` / `https` の外部リンクは別タブで開く
+- 仕事 `details_2.md` / プライベート `details_5.md` はサンプル（`published: false`。一覧で該当カテゴリを選ぶと「記事は準備中です。」）
+- `details_1` のカバー画像は `/products/blog/blog_think01.png`。本文には練習帳の表紙 `/products/blog/blog_hyakunin.jpg` を載せる
+- `details_1` 本文の研究リンク先は https://www.edutechnology.co.jp/post/20261203 。文中の参照注記は置かず、末尾の `## 参考・引用` にこの記事だけを記す
+- `details_1` の役割分担リスト（手書き / AI / PC）は `<div class="blog-box">` で囲む。枠線は ink の薄い線、背景は白
+- `details_1` の筆ペン練習帳は、崩し字・続け字の段落の直後に同じ `blog-box` で紹介する。表紙画像と書名リンクを置き、リンク先は https://www.amazon.co.jp/dp/4537218452 （岡田崇花『4週間でくずし字・つづけ字　筆ペンで百人一首』）。表紙は切り抜かず、縦長のまま出す
+- 本文は句点「。」のあとで改行する（`<br>`）。同じ段落の続きとして出し、段落間の余白は広げない
 - メタ（frontmatter）: `id` / `category` / `title` / `date` / `image` / `excerpt` / `published`
 - 本文: Markdown。段落は空行で区切る
 - 画像は HTML ではめ込む
   - `<img src="..." alt="..." />` 単体画像
   - `<div class="blog-row"><img ... /><img ... /></div>` 2カラム
+- 枠付きの囲みは `<div class="blog-box">`。中のリストは HTML の `<ul>` / `<li>` で書く
 - HTML ブロックの前後は空行を入れる
 - カバー画像: `image`（`public/products/blog/`）

@@ -7,7 +7,7 @@
 
 - 左上・右下に帯
 - 英字ラベル `WORK` は字間を広め（`tracking-[0.55em]`）。末尾の字間分は左 padding で中央を保つ
-- パンくずあり（帯あり `withRibbon`）。例: Home / Work / 作品名
+- パンくずあり（帯あり `withRibbon`）。例: Home / Work / 作品名。折り返しと現在ページの字体は [common.md](./common.md)
 - 表示順:
   1. サイト名（アプリ名）+ タグ（オレンジ塗りピル + 白文字。一覧・HOME と共通の `WorkTag`）
   2. メインビジュアル（一覧と同じ画像）
