@@ -143,19 +143,20 @@ export default async function WorkDetailPage({ params }: WorkDetailProps) {
                         </span>
                         <span
                           aria-hidden
-                          className="inline-grid size-5 shrink-0 place-items-center border border-orange text-orange transition-colors group-hover/url:border-ink group-hover/url:text-ink"
+                          className="inline-grid size-[18px] shrink-0 place-items-center text-orange transition-colors group-hover/url:text-ink"
                         >
                           <svg
-                            viewBox="0 0 16 16"
-                            className="size-3"
+                            viewBox="0 0 24 24"
+                            className="size-[18px]"
                             fill="none"
                             stroke="currentColor"
-                            strokeWidth="1.6"
+                            strokeWidth="2"
                             strokeLinecap="round"
                             strokeLinejoin="round"
                           >
-                            <path d="M4.5 11.5 11.5 4.5" />
-                            <path d="M6.5 4.5h5v5" />
+                            <path d="M15 3h6v6" />
+                            <path d="M10 14 21 3" />
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                           </svg>
                         </span>
                       </a>
