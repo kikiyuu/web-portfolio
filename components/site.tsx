@@ -342,187 +342,89 @@ export function getWork(id: string) {
   return works.find((item) => item.id === id);
 }
 
-/** 1☆ 学習経験あり → 4☆ 得意分野 */
-export const skillLevelLabels = [
-  "学習経験あり",
-  "対応可能",
-  "実務経験あり",
-  "得意分野",
+export const skillCategories = [
+  {
+    title: "フロントエンド・UI",
+    skills: [
+      {
+        name: "HTML5 / CSS3",
+        note: "コーディングとレスポンシブ対応を担当",
+        badge: "work",
+        icon: "html5.svg",
+      },
+      {
+        name: "React / TypeScript",
+        note: "コンポーネントの影響調査と機能削除",
+        badge: "work",
+        icon: "react.svg",
+      },
+      {
+        name: "JavaScript / jQuery",
+        note: "UIの動きの実装や、既存機能の改修に対応",
+        badge: "work",
+        icon: "javascript.svg",
+      },
+    ],
+  },
+  {
+    title: "バックエンド・DB・CMS",
+    skills: [
+      {
+        name: "Java / Spring",
+        note: "業務ロジックの影響調査と機能削除",
+        badge: "work",
+        icon: "java.svg",
+      },
+      {
+        name: "SQL",
+        note: "データ抽出や、検証用クエリの作成に対応",
+        badge: "work",
+        icon: "sql.svg",
+      },
+      {
+        name: "CMS（WordPress / TYPO3 / Movable Type）",
+        note: "サイトの構築・改修に対応",
+        badge: "work",
+        icon: "wordpress.svg",
+      },
+    ],
+  },
+  {
+    title: "アプリ・デザイン・動画",
+    skills: [
+      {
+        name: "FlutterFlow",
+        note: "アプリの構築や試作に活用",
+        badge: "work",
+        icon: "flutterflow.svg",
+      },
+      {
+        name: "Illustrator / Photoshop",
+        note: "画像の加工や、素材の調整に活用",
+        badge: "work",
+        icon: "illustrator.svg",
+      },
+      {
+        name: "Premiere Pro / After Effects",
+        note: "動画編集と基本的なモーション制作",
+        badge: "learning",
+        icon: "premierepro.svg",
+      },
+    ],
+  },
 ] as const;
 
-export const skills = [
-  {
-    name: "HTML5",
-    note: "マークアップ・コーディング",
-    level: 4,
-    icon: "html",
-  },
-  {
-    name: "CSS3",
-    note: "スタイリング・レスポンシブ",
-    level: 4,
-    icon: "css",
-  },
-  {
-    name: "CMS",
-    note: "WordPress / TYPO3 / Movable Type",
-    level: 3,
-    icon: "wordpress",
-  },
-  {
-    name: "Java / Spring",
-    note: "業務Web・サーバーサイド",
-    level: 3,
-    icon: "java",
-  },
-  {
-    name: "FlutterFlow",
-    note: "アプリ制作",
-    level: 3,
-    icon: "flutter",
-  },
-  {
-    name: "React / TypeScript",
-    note: "画面改修・フロント実装",
-    level: 3,
-    icon: "react",
-  },
-  {
-    name: "Illustrator / Photoshop",
-    note: "画像加工・デザイン補助",
-    level: 3,
-    icon: "design",
-  },
-  {
-    name: "SQL",
-    note: "データ抽出・集計",
-    level: 3,
-    icon: "sql",
-  },
-  {
-    name: "JavaScript / jQuery",
-    note: "フロントの動き・UI",
-    level: 2,
-    icon: "js",
-  },
-  {
-    name: "Premiere Pro / After Effects",
-    note: "動画編集・モーション基礎",
-    level: 1,
-    icon: "premiere",
-  },
-] as const;
-
-type SkillIconId = (typeof skills)[number]["icon"];
-
-function SkillIcon({ id }: { id: SkillIconId }) {
-  const common = {
-    viewBox: "0 0 24 24",
-    className: "size-5 shrink-0 text-brown",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.4,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    "aria-hidden": true as const,
-  };
-
-  switch (id) {
-    case "html":
-      return (
-        <svg {...common}>
-          <path d="M4 3h16l-1.5 17L12 22l-6.5-2L4 3z" />
-          <path d="M8 8h8l-.4 4.5H9.2l.2 2.2L12 15.5l2.5-.7.2-1.8" />
-        </svg>
-      );
-    case "css":
-      return (
-        <svg {...common}>
-          <path d="M4 3h16l-1.5 17L12 22l-6.5-2L4 3z" />
-          <path d="M16 8H8.4l.3 3.6h6.7l-.4 4-3 .9-3-.9-.2-2" />
-        </svg>
-      );
-    case "js":
-      return (
-        <svg {...common}>
-          <rect x="3.5" y="3.5" width="17" height="17" rx="2" />
-          <path d="M11 8v7.2c0 1.3-.6 2-1.8 2-.7 0-1.2-.2-1.6-.5" />
-          <path d="M14 12.2c.4-.6 1.1-1 2-1 1.3 0 2.2.7 2.2 2.1 0 1.8-2.2 2.2-2.2 3.4v.5" />
-        </svg>
-      );
-    case "wordpress":
-      return (
-        <svg {...common}>
-          <circle cx="12" cy="12" r="8.5" />
-          <path d="M6.8 14.5c1.2 2.2 3 3.5 5.2 3.5" />
-          <path d="M8.2 8.2 11 16.2h.1L14 8.2" />
-          <path d="M15.2 9.5c.7-.4 1.4-.6 2.2-.6 1.4 0 2.4.7 2.8 1.8" />
-          <path d="M7.2 9.8c.5-1.2 1.6-2 3-2 .7 0 1.3.2 1.8.5" />
-        </svg>
-      );
-    case "java":
-      return (
-        <svg {...common}>
-          <path d="M12 14.5c2.2 0 3.5-1 3.5-2.2 0-1.5-1.5-2-3-2.5s-3-1.2-3-2.8C9.5 5.5 11 4.5 13 4.5c1.4 0 2.5.5 3.2 1.3" />
-          <path d="M8.5 17.5c.8.7 2.2 1.3 3.5 1.3s2.7-.5 3.5-1.3" />
-          <path d="M9.5 19.5c.7.5 1.8.9 2.5.9s1.8-.3 2.5-.9" />
-        </svg>
-      );
-    case "flutter":
-      return (
-        <svg {...common}>
-          <path d="M14 3 5.5 11.5 9 15l12-12" />
-          <path d="M9 15 5.5 18.5 9 22l3.5-3.5" />
-          <path d="M12.5 18.5 16 15l-3.5-3.5" />
-        </svg>
-      );
-    case "react":
-      return (
-        <svg {...common}>
-          <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
-          <ellipse cx="12" cy="12" rx="9" ry="3.5" />
-          <ellipse
-            cx="12"
-            cy="12"
-            rx="9"
-            ry="3.5"
-            transform="rotate(60 12 12)"
-          />
-          <ellipse
-            cx="12"
-            cy="12"
-            rx="9"
-            ry="3.5"
-            transform="rotate(120 12 12)"
-          />
-        </svg>
-      );
-    case "design":
-      return (
-        <svg {...common}>
-          <circle cx="12" cy="12" r="8.5" />
-          <path d="M12 3.5v17" />
-          <path d="M12 12h8.5" />
-          <path d="M12 12 6.5 18" />
-        </svg>
-      );
-    case "premiere":
-      return (
-        <svg {...common}>
-          <rect x="3.5" y="3.5" width="17" height="17" rx="2" />
-          <path d="M9 8.2v7.6" />
-          <path d="M9 8.2h2.4c1.7 0 2.8 1 2.8 2.5S13.1 13.2 11.4 13.2H9" />
-        </svg>
-      );
-    case "sql":
-      return (
-        <svg {...common}>
-          <ellipse cx="12" cy="6.5" rx="6.5" ry="2.5" />
-          <path d="M5.5 6.5v11c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-11" />
-          <path d="M5.5 12c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5" />
-        </svg>
-      );
-  }
+function SkillIcon({ icon }: { icon: string }) {
+  return (
+    <Image
+      src={`/icons/skill/${icon}`}
+      alt=""
+      width={28}
+      height={28}
+      aria-hidden
+      className="size-7 shrink-0 object-contain"
+    />
+  );
 }
 
 export function Logo({ priority = false }: { priority?: boolean }) {
@@ -815,68 +717,44 @@ export function SiteFooter() {
   );
 }
 
-const SKILL_LEVEL_MAX = 4;
-
-function SkillStars({
-  level,
-  className = "text-sm",
-}: {
-  level: number;
-  className?: string;
-}) {
-  const clamped = Math.min(Math.max(level, 1), SKILL_LEVEL_MAX);
-  const label = skillLevelLabels[clamped - 1] ?? skillLevelLabels[0];
-
-  return (
-    <p
-      className={`inline-flex shrink-0 gap-0.5 leading-none ${className}`}
-      aria-label={`レベル ${clamped} / ${SKILL_LEVEL_MAX}: ${label}`}
-    >
-      {Array.from({ length: SKILL_LEVEL_MAX }, (_, i) => (
-        <span
-          key={i}
-          aria-hidden
-          className={i < clamped ? "text-orange" : "text-ink/25"}
-        >
-          {i < clamped ? "★" : "☆"}
-        </span>
-      ))}
-    </p>
-  );
-}
+const skillBadges = {
+  work: { label: "実務経験あり", className: "bg-[#f2dfd2] text-[#884326]" },
+  learning: { label: "学習経験あり", className: "bg-[#dce9df] text-[#315b45]" },
+} as const;
 
 export function SkillGrid() {
   return (
-    <div className="mx-auto mt-12 max-w-3xl">
-      <ul className="grid gap-x-12 gap-y-6 sm:grid-cols-2">
-        {[...skills]
-          .sort((a, b) => b.level - a.level)
-          .map((skill) => (
-            <li
-              key={skill.name}
-              className="flex items-start justify-between gap-4 text-left"
-            >
-              <div className="flex min-w-0 items-start gap-3">
-                <SkillIcon id={skill.icon} />
-                <div className="min-w-0">
-                  <p className="text-sm sm:text-[0.95rem]">{skill.name}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-ink/55">
-                    {skill.note}
-                  </p>
-                </div>
-              </div>
-              <SkillStars level={skill.level} />
-            </li>
-          ))}
-      </ul>
-      <ul className="mt-10 flex flex-wrap gap-x-5 gap-y-2 text-[11px] text-ink/50">
-        {skillLevelLabels.map((label, i) => (
-          <li key={label} className="inline-flex items-center gap-1.5">
-            <SkillStars level={i + 1} className="text-[11px]" />
-            <span>{label}</span>
-          </li>
-        ))}
-      </ul>
+    <div className="mt-10 space-y-9 text-left">
+      {skillCategories.map((category) => (
+        <section key={category.title}>
+          <h3 className="mb-4 flex items-center gap-4 text-lg font-medium text-brown after:h-px after:flex-1 after:bg-brown/25 sm:text-xl">
+            {category.title}
+          </h3>
+          <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 min-[900px]:grid-cols-3">
+            {category.skills.map((skill) => {
+              const badge = skillBadges[skill.badge];
+
+              return (
+                <li
+                  key={skill.name}
+                  className="flex flex-col items-start gap-3 rounded-2xl border border-ink/15 bg-paper p-[18px] sm:p-[22px]"
+                >
+                  <h4 className="flex items-start gap-2.5 text-base leading-snug font-medium [overflow-wrap:anywhere] sm:text-lg">
+                    <SkillIcon icon={skill.icon} />
+                    <span className="pt-0.5">{skill.name}</span>
+                  </h4>
+                  <span
+                    className={`rounded-full px-3 py-1 text-xs font-medium ${badge.className}`}
+                  >
+                    {badge.label}
+                  </span>
+                  <p className="text-sm leading-7 text-ink/75">{skill.note}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }

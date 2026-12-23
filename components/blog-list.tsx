@@ -188,7 +188,7 @@ export function BlogList({ posts }: { posts: BlogPost[] }) {
   return (
     <>
       <div
-        className="mt-10 flex flex-wrap justify-center gap-3"
+        className="mx-auto mt-10 grid max-w-xs grid-cols-2 gap-3 sm:max-w-2xl sm:grid-cols-4"
         role="group"
         aria-label="ブログカテゴリ"
       >
@@ -201,7 +201,7 @@ export function BlogList({ posts }: { posts: BlogPost[] }) {
               type="button"
               aria-pressed={active}
               onClick={() => selectCategory(item.id)}
-              className={`rounded-full border px-5 py-2 text-sm transition-colors ${
+              className={`w-full rounded-full border px-3 py-2 text-sm whitespace-nowrap transition-colors ${
                 active
                   ? "border-orange bg-orange text-cream"
                   : "border-ink/25 hover:border-orange hover:text-orange"

@@ -38,26 +38,26 @@
 - 見出し: `▫️できること ーSKILLー`（左寄せ、横並び）
 - `▫️` = トリコロールの細い縦長バー
 - 背景: `#f3efe6`
-- レイアウト: **2 カラム**（SP は 1 カラム）。各行は左に **スキル別アイコン**＋名前＋短い補足、右に ★
-- アイコン: 線画 SVG（`text-brown`）。各スキル個別（`SkillIcon` in `components/site.tsx`）
-- レベル文言は各行に重複表示せず、下部の凡例のみ
-- レベルは **常に 4 枠**（塗り ★ / 空き ☆）。見出しフォントや字間は当てない（字形が崩れるため）
-  - ★☆☆☆ 学習経験あり
-  - ★★☆☆ 対応可能
-  - ★★★☆ 実務経験あり
-  - ★★★★ 得意分野
-- 一覧は **星の多い順**（★★★★ → ★☆☆☆）。同じ星の中は下記の並びを保つ
-- 一覧（`skills` in `components/site.tsx`）:
-  - HTML5（得意分野）— マークアップ・コーディング
-  - CSS3（得意分野）— スタイリング・レスポンシブ
-  - CMS（実務経験あり）— WordPress / TYPO3 / Movable Type（1 行にまとめる。アイコンは WordPress）
-  - Java / Spring（実務経験あり）— 業務Web・サーバーサイド
-  - FlutterFlow（実務経験あり）— アプリ制作
-  - React / TypeScript（実務経験あり）— 画面改修・フロント実装
-  - Illustrator / Photoshop（実務経験あり）— 画像加工・デザイン補助
-  - SQL（実務経験あり）— データ抽出・集計
-  - JavaScript / jQuery（対応可能）— フロントの動き・UI
-  - Premiere Pro / After Effects（学習経験あり）— 動画編集・モーション基礎（1 行にまとめる。アイコンは Premiere）
+- レイアウト: **カテゴリ別のカードグリッド**（参考: `skill-section.html`）
+  - カテゴリ見出し（`text-brown`）の右に細い横線
+  - カード: 3 カラム（900px 以上）/ 2 カラム（`sm`）/ 1 カラム（SP）。`paper` 背景・薄い枠・角丸 `rounded-2xl`
+  - カード内: アイコン＋名前 → 経験バッジ（角丸）→ 短い説明
+- アイコン: 公式ロゴ（devicon・`#87563E` の単色）を `public/icons/skill/` に保存して `size-7` で表示（`SkillIcon` in `components/site.tsx`）。SQL は線画 SVG、FlutterFlow は Flutter ロゴを同色の単色 SVG で書き起こしたもの（`flutterflow.svg`。スクリプトの WebP は使わない）
+  - 取得スクリプト: `get-skill-icons.py`（プロジェクトのルートで実行。Python の SSL 証明書エラーが出る場合は `SSL_CERT_FILE=/etc/ssl/cert.pem` を付ける）
+- バッジ: 「実務経験あり」（薄いオレンジ）/「学習経験あり」（薄い緑）。★ 評価・凡例は使わない
+- 一覧（`skillCategories` in `components/site.tsx`）:
+  - フロントエンド・UI
+    - HTML5 / CSS3（実務）— コーディングとレスポンシブ対応を担当
+    - React / TypeScript（実務）— コンポーネントの影響調査と機能削除
+    - JavaScript / jQuery（実務）— UIの動きの実装や、既存機能の改修に対応
+  - バックエンド・DB・CMS
+    - Java / Spring（実務）— 業務ロジックの影響調査と機能削除
+    - SQL（実務）— データ抽出や、検証用クエリの作成に対応
+    - CMS（WordPress / TYPO3 / Movable Type）（実務）— サイトの構築・改修に対応（アイコンは WordPress）
+  - アプリ・デザイン・動画
+    - FlutterFlow（実務）— アプリの構築や試作に活用
+    - Illustrator / Photoshop（実務）— 画像の加工や、素材の調整に活用
+    - Premiere Pro / After Effects（学習）— 動画編集と基本的なモーション制作（アイコンは Premiere）
 
 ## Career
 
