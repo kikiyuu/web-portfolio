@@ -348,19 +348,19 @@ export const skillCategories = [
     skills: [
       {
         name: "HTML5 / CSS3",
-        note: "コーディングとレスポンシブ対応を担当",
+        note: "Web制作会社で、サイトのコーディングとレスポンシブ対応を担当",
         badge: "work",
         icon: "html5.svg",
       },
       {
         name: "React / TypeScript",
-        note: "コンポーネントの影響調査と機能削除",
+        note: "金融系システムで、コンポーネントの影響調査と機能削除を担当",
         badge: "work",
         icon: "react.svg",
       },
       {
         name: "JavaScript / jQuery",
-        note: "UIの動きの実装や、既存機能の改修に対応",
+        note: "スライダーなどUIの動きの実装や、既存サイトの機能改修に対応",
         badge: "work",
         icon: "javascript.svg",
       },
@@ -371,19 +371,20 @@ export const skillCategories = [
     skills: [
       {
         name: "Java / Spring",
-        note: "業務ロジックの影響調査と機能削除",
+        note: "金融系システムで、業務ロジックの影響調査と機能削除を担当",
         badge: "work",
         icon: "java.svg",
       },
       {
         name: "SQL",
-        note: "データ抽出や、検証用クエリの作成に対応",
+        note: "テストに使うデータの抽出や、検証用クエリの作成に対応",
         badge: "work",
         icon: "sql.svg",
       },
       {
-        name: "CMS（WordPress / TYPO3 / Movable Type）",
-        note: "サイトの構築・改修に対応",
+        name: "CMS",
+        sub: "(WordPress / TYPO3 / Movable Type)",
+        note: "企業サイトの新規構築から、更新・運用保守まで幅広く対応",
         badge: "work",
         icon: "wordpress.svg",
       },
@@ -394,19 +395,19 @@ export const skillCategories = [
     skills: [
       {
         name: "FlutterFlow",
-        note: "アプリの構築や試作に活用",
+        note: "ノーコードツールとして、アプリの構築や画面の試作に活用",
         badge: "work",
         icon: "flutterflow.svg",
       },
       {
         name: "Illustrator / Photoshop",
-        note: "画像の加工や、素材の調整に活用",
+        note: "サイトで使う画像の加工や、デザイン素材の調整に活用",
         badge: "work",
         icon: "illustrator.svg",
       },
       {
         name: "Premiere Pro / After Effects",
-        note: "動画編集と基本的なモーション制作",
+        note: "スクールで、動画編集と基本的なモーション制作を学習",
         badge: "learning",
         icon: "premierepro.svg",
       },
@@ -422,7 +423,7 @@ function SkillIcon({ icon }: { icon: string }) {
       width={28}
       height={28}
       aria-hidden
-      className="size-7 shrink-0 object-contain"
+      className="size-7 shrink-0 object-contain lg:size-6 lg:mt-0.5"
     />
   );
 }
@@ -724,27 +725,35 @@ const skillBadges = {
 
 export function SkillGrid() {
   return (
-    <div className="mt-10 space-y-9 text-left">
+    <div className="mx-auto mt-10 w-full max-w-lg space-y-9 text-left lg:max-w-4xl">
       {skillCategories.map((category) => (
         <section key={category.title}>
           <h3 className="mb-4 flex items-center gap-4 text-lg font-medium text-brown after:h-px after:flex-1 after:bg-brown/25 sm:text-xl">
             {category.title}
           </h3>
-          <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 min-[900px]:grid-cols-3">
+          <ul className="grid gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-3">
             {category.skills.map((skill) => {
               const badge = skillBadges[skill.badge];
 
               return (
                 <li
                   key={skill.name}
-                  className="flex flex-col items-start gap-3 rounded-2xl border border-ink/15 bg-paper p-[18px] sm:p-[22px]"
+                  className="row-span-3 grid grid-rows-subgrid gap-3 rounded-2xl border border-ink/15 bg-paper p-5 lg:px-3.5 lg:py-4"
                 >
-                  <h4 className="flex items-start gap-2.5 text-base leading-snug font-medium [overflow-wrap:anywhere] sm:text-lg">
+                  <h4 className="flex min-w-0 items-start gap-2.5 text-[15px] lg:gap-1.5 leading-7 font-medium [overflow-wrap:anywhere]">
                     <SkillIcon icon={skill.icon} />
-                    <span className="pt-0.5">{skill.name}</span>
+                    <span className="min-w-0">
+                      {skill.name}
+                      {"sub" in skill ? " " : null}
+                      {"sub" in skill ? (
+                        <span className="inline-block text-[11px] leading-5 font-normal whitespace-nowrap text-ink/55 lg:text-[10.5px] lg:tracking-tight">
+                          {skill.sub}
+                        </span>
+                      ) : null}
+                    </span>
                   </h4>
                   <span
-                    className={`rounded-full px-3 py-1 text-xs font-medium ${badge.className}`}
+                    className={`justify-self-start rounded-full px-3 py-1 text-xs font-medium ${badge.className}`}
                   >
                     {badge.label}
                   </span>

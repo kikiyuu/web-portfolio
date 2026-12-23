@@ -143,14 +143,24 @@ export default function AboutPage() {
                     </div>
                   </TricolorFrame>
                 </div>
-                <div className="relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden lg:mx-0 lg:w-[48%] lg:max-w-none">
+                <div className="relative mx-auto w-full max-w-md lg:mx-0 lg:w-[48%] lg:max-w-none">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden">
+                    <Image
+                      src="/products/about_about.jpg"
+                      alt="自分について"
+                      fill
+                      className="object-cover object-center"
+                      sizes="(min-width: 1024px) 28rem, 90vw"
+                      priority
+                    />
+                  </div>
                   <Image
-                    src="/products/about_about.jpg"
-                    alt="自分について"
-                    fill
-                    className="object-cover object-center"
-                    sizes="(min-width: 1024px) 28rem, 90vw"
-                    priority
+                    src="/products/about_bubble.png"
+                    alt="一歩踏み出せない人に、二歩目はない。"
+                    width={1024}
+                    height={476}
+                    sizes="(min-width: 1024px) 15rem, 55vw"
+                    className="absolute top-[-3%] left-[36%] z-10 w-[54%] drop-shadow-[0_3px_6px_rgba(42,36,28,0.15)]"
                   />
                 </div>
               </div>
