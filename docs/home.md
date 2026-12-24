@@ -18,6 +18,7 @@
 - サブ: `WEB ENGINEER & CREATOR`
 - CTA: VIEW WORKS → `#work`（**スマホでは非表示**。`sm` 以上のみ）
 - ローディング終了後、タイトルが現在位置に配置される挙動
+- ローディングの「YUYA KIGURE」は Cinzel 読み込み後に表示し、途中で字間が変わらないようにする
 
 ## About 抜粋
 

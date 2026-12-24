@@ -13,7 +13,7 @@ export function CareerTimeline({ items }: { items: readonly CareerItem[] }) {
   const count = items.length;
 
   return (
-    <ol className="mx-auto mt-14 w-full max-w-lg rounded-2xl border border-ink/15 bg-paper px-4 py-8 sm:px-8 sm:py-10 lg:max-w-4xl lg:px-12 lg:py-12">
+    <ol className="mx-auto mt-10 w-full max-w-lg rounded-2xl border border-ink/15 bg-paper px-4 py-8 sm:px-8 sm:py-10 lg:max-w-4xl lg:px-12 lg:py-12">
       {items.map((item, i) => {
         const isContinuation = i > 0 && !item.company;
         const nextIsContinuation =

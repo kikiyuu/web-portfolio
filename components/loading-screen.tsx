@@ -6,6 +6,7 @@ const STORAGE_KEY = "loading-played";
 const WRITE_MS = 2200;
 const HOLD_MS = 600;
 const OUT_MS = 550;
+const FONT_WAIT_MS = 2000;
 
 type Phase = "boot" | "writing" | "hold" | "out" | "done";
 
@@ -33,6 +34,11 @@ function wasPlayed() {
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function waitForCinzel() {
+  if (!document.fonts?.load) return Promise.resolve();
+  return document.fonts.load("400 1em Cinzel").then(() => undefined);
 }
 
 function screen() {
@@ -169,12 +175,15 @@ function beginLoading() {
     );
   };
 
-  const bootTimer = window.setTimeout(startWriting, 500);
+  // フォールバック書体のまま書き始めると、Cinzel 到着時に字間が一段詰まる
+  const bootTimer = window.setTimeout(startWriting, FONT_WAIT_MS);
   runtime.timers.push(bootTimer);
-  document.fonts.ready.then(() => {
-    window.clearTimeout(bootTimer);
-    startWriting();
-  });
+  waitForCinzel()
+    .catch(() => undefined)
+    .then(() => {
+      window.clearTimeout(bootTimer);
+      startWriting();
+    });
 }
 
 /** layout の固定オーバーレイを制御する（Strict Mode 再マウントで消えない） */

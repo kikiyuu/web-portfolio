@@ -9,8 +9,11 @@
 
 ## ファビコン
 
-- ロゴの YK モノグラム（黒地にクリーム）
-- `app/icon.png` / `app/apple-icon.png` / `public/favicon-32.png`
+- タブ: ロゴの YK モノグラム（黒地にクリーム）
+- `app/icon.png` / `app/favicon.ico` / `public/favicon-32.png`
+- ホーム画面追加: サイトと同じロゴ全体（YK + YUYA KIGURE）。クリーム背景（`#f3efe6`）に黒ロゴ
+- iOS: `app/apple-icon.png` / `public/apple-icon.png`（180）
+- Android: `public/icon-192.png` / `public/icon-512.png` と `app/manifest.ts`
 
 ## ヘッダー
 

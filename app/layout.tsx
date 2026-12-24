@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   description: "Yuya Kigure Portfolio Site",
   icons: {
     icon: [{ url: "/favicon-32.png", sizes: "32x32", type: "image/png" }],
-    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "/apple-icon.png?v=2", sizes: "180x180", type: "image/png" }],
   },
   ...(googleSiteVerification
     ? { verification: { google: googleSiteVerification } }

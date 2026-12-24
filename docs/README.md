@@ -35,15 +35,19 @@
 
 ### ファビコン / サイトアイコン
 
-- 元: `public/logo.png` の YK モノグラム部分
+- タブ: 元 `public/logo.png` の YK モノグラム部分（黒地にクリーム）
 - `app/icon.png`（512・Next 自動）
-- `app/apple-icon.png`（180・Apple タッチ）
 - `public/favicon-32.png`（タブ用 32）
+- ホーム画面追加: サイトと同じロゴ全体（YK + YUYA KIGURE）
+- 背景クリーム（`#f3efe6`）、ロゴは黒
+- iOS: `app/apple-icon.png` / `public/apple-icon.png`（180）
+- Android: `public/icon-192.png` / `public/icon-512.png`、`app/manifest.ts`
 
 ### ローディング
 
 - 「YUYA KIGURE」を表示 → 終了後、現在位置に配置
-- フォント: HOME と同じ
+- フォント: HOME と同じ（Cinzel）
+- 初回表示は Cinzel の読み込み後に文字を出す。フォールバック書体のまま出すと、到着時に字間が詰まって見える
 - 色: クリーム（`#f5efe6`） / 背景ネイビー
 
 ## サイトマップ
