@@ -193,5 +193,5 @@
 - 担当: 企画・デザイン調整・実装（AI協働）
 - ツール: Cursor
 - URL: https://kigubox-portfolio.vercel.app
-- 画像: `/products/work/w_ai_img_01.png`（TOP ヒーロー。PORTFOLIO / YUYA KIGURE テキスト表示後）
+- 画像: `/products/work/w_ai_img_01.png`（TOP ヒーロー。PORTFOLIO / YUYA KIGURE テキスト表示後。他作品と同じ 16:10 / 1280×800）
 - 詳細画像: `/products/work/w_ai_img_01_detail.png`（TOP 全体キャプチャ。同上）

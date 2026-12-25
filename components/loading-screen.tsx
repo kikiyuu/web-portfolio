@@ -67,8 +67,8 @@ function pinScriptToHero() {
   const rect = target.getBoundingClientRect();
   const style = getComputedStyle(target);
   script.classList.add("is-pinned");
-  script.style.top = `${Math.round(rect.top)}px`;
-  script.style.left = `${Math.round(rect.left + rect.width / 2)}px`;
+  script.style.top = `${rect.top}px`;
+  script.style.left = `${rect.left + rect.width / 2}px`;
   script.style.width = "auto";
   script.style.height = "auto";
   script.style.fontFamily = style.fontFamily;

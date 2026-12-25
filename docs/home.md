@@ -18,7 +18,8 @@
 - サブ: `WEB ENGINEER & CREATOR`
 - CTA: VIEW WORKS → `#work`（**スマホでは非表示**。`sm` 以上のみ）
 - ローディング終了後、タイトルが現在位置に配置される挙動
-- ローディングの「YUYA KIGURE」は Cinzel 読み込み後に表示し、途中で字間が変わらないようにする
+- ローディングの「YUYA KIGURE」はヒーロー見出しと同じ Cinzel・サイズ・字間（`normal`）で出す
+- ローディング中も `scrollbar-gutter: stable` で幅を確保し、終了時にタイトルが左右へ動かないようにする
 
 ## About 抜粋
 

@@ -24,6 +24,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* ローディング中に overflow:hidden しても、終了後のスクロールバー幅でレイアウトがずれないようにする */
+  scrollbar-gutter: stable;
 }
 
 body {
