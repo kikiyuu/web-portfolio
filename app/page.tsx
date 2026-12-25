@@ -33,7 +33,7 @@ export default function Home() {
             <SectionLabel>PORTFOLIO</SectionLabel>
             <h1
               data-hero-title
-              className="max-w-lg text-[clamp(1.75rem,4vw,3.25rem)] leading-[1.25]"
+              className="max-w-lg whitespace-nowrap text-[clamp(1.75rem,4vw,3.25rem)] leading-[1.25]"
             >
               YUYA KIGURE
             </h1>

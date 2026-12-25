@@ -6,7 +6,7 @@ const STORAGE_KEY = "loading-played";
 const WRITE_MS = 2200;
 const HOLD_MS = 600;
 const OUT_MS = 550;
-const FONT_WAIT_MS = 2000;
+const FONT_WAIT_MS = 8000;
 
 type Phase = "boot" | "writing" | "hold" | "out" | "done";
 
@@ -36,9 +36,37 @@ function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+function cinzelReady() {
+  if (!document.fonts) return true;
+  const faces = [...document.fonts].filter((face) => face.family === "Cinzel");
+  if (faces.length === 0) return false;
+  return faces.some((face) => face.status === "loaded");
+}
+
 function waitForCinzel() {
   if (!document.fonts?.load) return Promise.resolve();
-  return document.fonts.load("400 1em Cinzel").then(() => undefined);
+
+  return new Promise<void>((resolve) => {
+    let settled = false;
+    const started = Date.now();
+
+    const finishWait = () => {
+      if (settled) return;
+      settled = true;
+      resolve();
+    };
+
+    const tick = () => {
+      if (cinzelReady() || Date.now() - started >= FONT_WAIT_MS) {
+        finishWait();
+        return;
+      }
+      window.setTimeout(tick, 32);
+    };
+
+    document.fonts.load("400 1em Cinzel").catch(() => undefined).finally(tick);
+    tick();
+  });
 }
 
 function screen() {
@@ -68,7 +96,7 @@ function pinScriptToHero() {
   const style = getComputedStyle(target);
   script.classList.add("is-pinned");
   script.style.top = `${rect.top}px`;
-  script.style.left = `${rect.left + rect.width / 2}px`;
+  script.style.left = `${rect.left}px`;
   script.style.width = "auto";
   script.style.height = "auto";
   script.style.fontFamily = style.fontFamily;
@@ -128,11 +156,16 @@ function beginLoading() {
     if (runtime.phase !== "done") pinScriptToHero();
   };
   window.addEventListener("resize", onResize);
+  const onFontsDone = () => {
+    if (runtime.phase !== "done") pinScriptToHero();
+  };
+  document.fonts?.addEventListener("loadingdone", onFontsDone);
 
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key === "Escape") {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("resize", onResize);
+      document.fonts?.removeEventListener("loadingdone", onFontsDone);
       finish();
     }
   };
@@ -143,6 +176,7 @@ function beginLoading() {
       window.setTimeout(() => {
         window.removeEventListener("keydown", onKeyDown);
         window.removeEventListener("resize", onResize);
+        document.fonts?.removeEventListener("loadingdone", onFontsDone);
         finish();
       }, 350),
     );
@@ -151,6 +185,13 @@ function beginLoading() {
 
   const startWriting = () => {
     if (runtime.phase !== "boot") return;
+    if (!cinzelReady()) {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+      document.fonts?.removeEventListener("loadingdone", onFontsDone);
+      finish();
+      return;
+    }
     pinScriptToHero();
     applyPhase("writing");
 
@@ -166,6 +207,7 @@ function beginLoading() {
               window.setTimeout(() => {
                 window.removeEventListener("keydown", onKeyDown);
                 window.removeEventListener("resize", onResize);
+                document.fonts?.removeEventListener("loadingdone", onFontsDone);
                 finish();
               }, OUT_MS),
             );
@@ -176,12 +218,9 @@ function beginLoading() {
   };
 
   // フォールバック書体のまま書き始めると、Cinzel 到着時に字間が一段詰まる
-  const bootTimer = window.setTimeout(startWriting, FONT_WAIT_MS);
-  runtime.timers.push(bootTimer);
   waitForCinzel()
     .catch(() => undefined)
     .then(() => {
-      window.clearTimeout(bootTimer);
       startWriting();
     });
 }

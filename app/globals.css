@@ -723,7 +723,7 @@ h3 {
 }
 
 .loading-script.is-pinned {
-  transform: translate(-50%, 0);
+  transform: none;
 }
 
 .loading-script-text {
